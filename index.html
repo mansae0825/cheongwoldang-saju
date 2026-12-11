@@ -389,6 +389,10 @@
     display: flex; flex-direction: column; gap: 12px;
     max-height: 480px; overflow-y: auto; padding: 4px 2px 8px; scroll-behavior: smooth;
   }
+  .chat-log, .bubble.assistant .chat-report { scrollbar-width: thin; scrollbar-color: rgba(227, 185, 110, 0.35) transparent; }
+  .chat-log::-webkit-scrollbar, .bubble.assistant .chat-report::-webkit-scrollbar { width: 6px; }
+  .chat-log::-webkit-scrollbar-track, .bubble.assistant .chat-report::-webkit-scrollbar-track { background: transparent; }
+  .chat-log::-webkit-scrollbar-thumb, .bubble.assistant .chat-report::-webkit-scrollbar-thumb { background: rgba(227, 185, 110, 0.35); border-radius: 999px; }
   .msg { display: flex; gap: 8px; align-items: flex-end; }
   .msg.user { justify-content: flex-end; }
   .msg-avatar {
