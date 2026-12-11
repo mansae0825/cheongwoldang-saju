@@ -795,10 +795,10 @@
   </div>
   <div class="hero-inner">
     <div class="dosa-card">
-      <img class="dosa-avatar" src="dosa-face.webp" alt="청월당 도사님">
+      <img class="dosa-avatar" src="dosa-face.webp" alt="청월당 할아버지 도사">
       <div class="dosa-meta">
-        <strong>청월당 도사님</strong>
-        <span>2027 정미년 · 궁금한 건 뭐든 물어보세요</span>
+        <strong>청월당 할아버지 도사</strong>
+        <span>손주에게 들려주듯 쉽고 다정하게 풀어드려요</span>
       </div>
     </div>
     <h1>사주 어려운 말, 이제 그만!<br>초등학생도 이해하는 <span class="hero-nw">단돈 500원 사주</span></h1>
@@ -858,14 +858,14 @@
 
     <div class="why-card">
       <p class="why-title">💬 왜 청월당을 만들었을까요?</p>
-      <p class="why-body">비싼 돈 내고 사주를 봤는데, 어려운 한자와 뻔한 말만 가득해서 정작 내가 궁금한 답은 못 찾았던 적 있으시죠? 불필요한 설명은 다 빼고, <strong>내가 정말 궁금한 것만 카톡처럼 바로 물어보고 누구나 쉽게 이해할 수 있는 사주</strong>를 만들고 싶었습니다. 단돈 500원으로 가볍게 시작해 보세요.</p>
+      <p class="why-body">비싼 돈 내고 사주를 봤는데, 어려운 한자와 겁주는 말만 가득해서 정작 궁금한 답은 못 찾으신 적 있으시죠? 그래서 손주에게 이야기 들려주듯, 어려운 말은 다 걷어내고 <strong>궁금한 것만 카톡처럼 물어보면 하나씩 다정하게 풀어드리는 사주</strong>를 만들고 싶었습니다. 단돈 500원으로 부담 없이 시작해 보세요.</p>
     </div>
   </section>
 
   <section class="section section-gold">
     <div class="sec-head">
       <h2 class="sec-title">1. 내 사주 알려주기</h2>
-      <span class="sec-sub">도사님이 무료로 봐드려요</span>
+      <span class="sec-sub">할아버지 도사님이 무료로 봐드려요</span>
     </div>
     <div class="form-grid">
       <div class="field">
@@ -918,7 +918,7 @@
         <div class="tier-per">맛보기 질문 1회 포함</div>
         <ul>
           <li>내 만세력 원국 + 2027 정미년 핵심 총운</li>
-          <li>AI 도사에게 <strong>맛보기 질문 1회</strong></li>
+          <li>할아버지 도사님께 <strong>맛보기 질문 1회</strong></li>
           <li>대화가 좋으면 아래 충전 팩으로 이어서</li>
         </ul>
       </div>
@@ -986,7 +986,7 @@
 
     <div class="loading-box hidden" id="loading-box">
       <div class="spinner"></div>
-      <div class="loading-title">도사님이 사주 원국이랑 2027년 흐름을 살펴보고 있어요...</div>
+      <div class="loading-title">할아버지 도사님이 사주 원국이랑 2027년 흐름을 살펴보고 있어요...</div>
       <div class="loading-sub">청월당 AI 명리 엔진이 리포트를 쓰고 있어요 · 보통 5~20초 (<span id="loading-elapsed">0</span>초)</div>
     </div>
 
@@ -1010,9 +1010,9 @@
 
     <div class="chat-panel" id="sec-chat">
       <div class="chat-head">
-        <div class="chat-avatar"><img src="dosa-face.webp" alt="청월당 도사님"></div>
+        <div class="chat-avatar"><img src="dosa-face.webp" alt="청월당 할아버지 도사님"></div>
         <div>
-          <div class="chat-who">청월당 도사님과 대화 중 <span class="chat-live">실시간</span></div>
+          <div class="chat-who">청월당 할아버지 도사님과 대화 중 <span class="chat-live">실시간</span></div>
           <div class="chat-sub"><span id="chat-tier-label">500원 기본</span> · 남은 질문 <strong id="chat-left">1</strong>/<span id="chat-total">1</span>회</div>
         </div>
       </div>
@@ -1024,7 +1024,7 @@
       <div class="chat-log" id="chat-log" aria-live="polite"></div>
       <div class="chat-chips" id="chat-chips"></div>
       <div class="chat-input-row">
-        <input id="chat-input" type="text" maxlength="300" placeholder="도사님께 물어보기 (예: 3월에 이사해도 될까요?)" autocomplete="off">
+        <input id="chat-input" type="text" maxlength="300" placeholder="할아버지 도사님께 물어보기 (예: 3월에 이사해도 될까요?)" autocomplete="off">
         <button type="button" id="chat-send">보내기</button>
       </div>
       <div class="chat-limit hidden" id="chat-limit">
@@ -1417,11 +1417,11 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     chatHistory = [];
     $("chat-log").innerHTML = "";
     $("chat-input").value = "";
-    const hello = "안녕하세요, " + payload.name + " 님! 청월당 도사예요. " + payload.chart + " 원국이랑 2027 정미년 이야기는 위에서 보셨죠? 여기서부터는 궁금한 걸 편하게 물어보시면 제가 하나씩 쉽게 풀어드릴게요."
+    const hello = "허허, 어서 오세요, " + payload.name + " 님. 청월당 할아버지 도사예요. " + payload.chart + " 원국이랑 2027 정미년 이야기는 위에서 보셨죠? 여기서부터는 손주에게 이야기 들려주듯, 어려운 한자나 겁주는 말 없이 궁금한 걸 하나씩 다정하게 풀어드릴게요."
       + (pack
-        ? " 충전하신 " + pack + "회 팩까지 합쳐 질문 " + chatLeft + "회가 들어 있어요."
-        : " 맛보기 질문 1회가 들어 있어요. 더 필요하면 위 충전 팩으로 늘리시면 됩니다.")
-      + " 사주에 안 나오는 고민도 좋으니, 편하게 말씀하세요."; 
+        ? " 충전하신 " + pack + "회 팩까지 해서 질문 " + chatLeft + "회가 준비돼 있네요."
+        : " 맛보기 질문 1회가 준비돼 있어요. 더 궁금하시면 위 충전 팩으로 늘리시면 됩니다.")
+      + " 사주에 안 나오는 고민도 괜찮으니, 편하게 이야기해 주세요."; 
     addMsg("assistant", replyToHtml(hello));
     renderChips();
     updateChatMeta();
