@@ -325,6 +325,58 @@
   }
   .lead-box h3 { margin: 0 0 6px; font-family: "Hahmlet", serif; font-size: 16px; color: var(--gold-bright); }
   .lead-box p { margin: 0 0 12px; font-size: 13px; color: #E2DFD7; }
+  .consent-box {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(227, 185, 110, 0.22);
+  }
+  .consent-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    color: #F0EDE5;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .consent-check input[type="checkbox"] {
+    accent-color: var(--gold);
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    flex: 0 0 auto;
+  }
+  .consent-toggle {
+    margin: 8px 0 0 25px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--gold);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .consent-text {
+    margin: 10px 0 0 25px;
+    padding: 12px 13px;
+    border-radius: 10px;
+    background: rgba(7, 10, 18, 0.55);
+    border: 1px solid var(--border-soft);
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+  .consent-text p { margin: 0 0 8px; font-size: 12px; color: var(--text-muted); }
+  .consent-text p:last-child { margin-bottom: 0; }
+  .consent-text strong { color: var(--gold-bright); font-weight: 600; }
+  .consent-warn {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: #F0A08C;
+    font-weight: 600;
+  }
   .done-box {
     text-align: center;
     padding: 18px 10px;
@@ -431,6 +483,20 @@
         <label for="inp-contact">이메일 또는 카카오톡 ID</label>
         <input id="inp-contact" type="text" placeholder="example@email.com 또는 카톡 ID">
       </div>
+      <div class="consent-box">
+        <label class="consent-check">
+          <input type="checkbox" id="chk-consent">
+          <span>[필수] 개인정보 수집·이용에 동의합니다</span>
+        </label>
+        <button type="button" class="consent-toggle" id="btn-consent-detail" aria-expanded="false" aria-controls="consent-text">내용 보기</button>
+        <div class="consent-text hidden" id="consent-text">
+          <p><strong>수집 항목</strong> 이름 또는 별명, 성별, 생년월일과 태어난 시간, 연락처(이메일 또는 카카오톡 ID)</p>
+          <p><strong>이용 목적</strong> 사주 리포트 작성·안내 및 발송, 오픈 특가 안내</p>
+          <p><strong>보유 기간</strong> 발송 완료 후 6개월까지 보관하고, 기간이 지나거나 파기를 요청하시면 지체 없이 파기합니다.</p>
+          <p>동의를 거부하실 수 있으나, 이 경우 사전 신청 접수가 어렵습니다. 동의는 언제든지 요청으로 철회할 수 있습니다.</p>
+        </div>
+        <div class="consent-warn hidden" id="consent-warn">개인정보 수집·이용에 동의해 주셔야 신청이 접수됩니다.</div>
+      </div>
       <button type="button" class="btn-primary" id="btn-submit-lead">사전 신청 완료하기</button>
     </div>
 
@@ -446,6 +512,19 @@
 const CONFIG = {
   META_PIXEL_ID: "",
   WEBHOOK_URL: ""
+};
+
+// 청월당 2027 정미년 AI 사주 사전 신청 구글 폼 연동
+const FORM_RESPONSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLScPqx3LQW_Nlzz9c2_rR_zUr2YqQ_cv26SItCvanUbCR5vUGg/formResponse";
+const FORM_ENTRIES = {
+  name: "entry.295958201",
+  gender: "entry.351565041",
+  birth: "entry.453296845",
+  birthTime: "entry.2045974090",
+  tier: "entry.694572911",
+  chart: "entry.339868505",
+  contact: "entry.1227255124",
+  consent: "entry.604271713"
 };
 
 (function() {
@@ -564,18 +643,52 @@ const CONFIG = {
     $("lead-box").scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
+  $("btn-consent-detail").onclick = () => {
+    const box = $("consent-text");
+    const opened = !box.classList.toggle("hidden");
+    $("btn-consent-detail").textContent = opened ? "내용 접기" : "내용 보기";
+    $("btn-consent-detail").setAttribute("aria-expanded", opened ? "true" : "false");
+  };
+
   $("btn-submit-lead").onclick = () => {
     const contact = $("inp-contact").value.trim();
     if (!contact) { $("inp-contact").focus(); return; }
+    if (!$("chk-consent").checked) {
+      $("consent-warn").classList.remove("hidden");
+      $("chk-consent").focus();
+      return;
+    }
+    $("consent-warn").classList.add("hidden");
+
+    const unknownTime = $("chk-unknown-time").checked;
+    const contactValue = contact;
+    const params = new URLSearchParams();
+    params.append(FORM_ENTRIES.name, ($("inp-name").value || "회원").trim());
+    params.append(FORM_ENTRIES.gender, gender === "M" ? "남성" : "여성");
+    params.append(FORM_ENTRIES.birth, $("inp-date").value || "");
+    params.append(FORM_ENTRIES.birthTime, unknownTime ? "시간 모름" : ($("inp-time").value || ""));
+    params.append(FORM_ENTRIES.tier, tier === "lite" ? "2027 핵심 요약 (1,900원)" : "정밀 풀패키지 (9,900원)");
+    params.append(FORM_ENTRIES.chart, lastChart || "");
+    params.append(FORM_ENTRIES.contact, contactValue);
+    params.append(FORM_ENTRIES.consent, "동의함");
+
     if (CONFIG.WEBHOOK_URL) {
       fetch(CONFIG.WEBHOOK_URL, {
         method: "POST",
         headers: {"Content-Type":"application/json"},
-        body: JSON.stringify({ name: $("inp-name").value, gender, date: $("inp-date").value, time: $("inp-time").value, tier, chart: lastChart, contact })
+        body: JSON.stringify({ name: $("inp-name").value, gender, date: $("inp-date").value, time: $("inp-time").value, tier, chart: lastChart, contact: contactValue })
       }).catch(()=>{});
     }
+
+    fetch(FORM_RESPONSE_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+      body: params
+    }).catch(()=>{});
+
     $("lead-box").classList.add("hidden");
-    $("done-desc").textContent = `${contact} 앞으로 원국(${lastChart}) 기반 리포트 안내를 보내드릴게요.`;
+    $("done-desc").textContent = `${contactValue} 앞으로 원국(${lastChart}) 기반 리포트 안내를 보내드릴게요.`;
     $("done-box").classList.remove("hidden");
   };
 })();
