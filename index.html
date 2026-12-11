@@ -443,8 +443,8 @@
   .hot-badge { background: var(--seal); border-color: var(--seal); color: #F8F2E7; }
   .tier-flags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
   .tier-flags .tier-badge, .tier-flags .hot-badge { margin-bottom: 0; }
-  /* 고른 칸의 定 도장 자리를 비켜 두어 특가 배지·시계가 도장 밑에 깔리지 않게 */
-  .tier.selected .tier-flags { padding-right: 38px; }
+  /* 특가 시계는 자기 줄을 다 쓰게 해서, 고른 칸의 定 도장과 겹치거나 칸 높이가 흔들리지 않게 */
+  .tier-flags .deal-timer { flex-basis: 100%; }
   .deal-timer {
     display: inline-flex;
     align-items: center;
@@ -984,7 +984,6 @@
     .form { grid-template-columns: 1fr; }
     .tier-head { flex-direction: column; gap: 4px; }
     .deal-timer { font-size: 10.5px; letter-spacing: 0; }
-    .tier.selected .tier-flags { padding-right: 34px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
