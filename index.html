@@ -107,7 +107,23 @@
     color: #FFFDF8;
     text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
   }
-  .hero p { margin: 0; font-size: 14px; color: #D5D9E2; }
+  .hero p { margin: 0; font-size: 14px; color: #D5D9E2; line-height: 1.6; }
+  .hero p strong { color: var(--gold-bright); }
+
+  /* Value strip */
+  .value-strip { border-color: var(--border); }
+  .value-lead { margin: 0 0 14px; font-size: 14.5px; line-height: 1.62; color: #EDEAE2; }
+  .value-lead strong { color: var(--gold-bright); }
+  .value-grid { display: flex; flex-direction: column; gap: 10px; }
+  .value-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-soft);
+    border-radius: 12px; padding: 10px 12px;
+  }
+  .vi-icon { font-size: 16px; line-height: 1.4; flex: 0 0 auto; }
+  .value-item strong { display: block; font-size: 13px; color: #FFF3D6; }
+  .value-item div span { display: block; margin-top: 2px; font-size: 12px; color: var(--text-muted); }
+  .pack-note { margin: 10px 2px 0; font-size: 11.5px; line-height: 1.55; color: var(--text-dim); }
 
   /* Card Sections */
   .section {
@@ -600,11 +616,29 @@
   <div class="hero-inner">
     <div class="brand-pill">✦ 청월당 AI 명리 · 2027 정미년(丁未年)</div>
     <h1>5만 원짜리 뻔한 사주 보고<br>또 속으셨나요?</h1>
-    <p>듣기 좋은 말만 늘어놓는 운세는 빼고, 만세력으로 원국을 세워 2027년 터지는 달과 조심할 달만 냉정하게 짚어드립니다.</p>
+    <p>한 번에 쏟아지는 리포트를 내가 해석해야 하는 사주가 아니라, <strong>내가 진짜 궁금한 걸 카톡처럼 하나씩 물어보는 사주</strong>. 어려운 한자는 빼고 쉽게 풀어 답해드려요.</p>
   </div>
 </header>
 
 <main class="wrap">
+  <section class="section value-strip">
+    <p class="value-lead">뻔하게 한 번에 나와서 <strong>내가 해석해야 하는 사주</strong>가 아니라,<br><strong>내가 진짜 궁금한 걸 카톡처럼 하나씩 물어보는 사주</strong>입니다.</p>
+    <div class="value-grid">
+      <div class="value-item">
+        <span class="vi-icon">🈚</span>
+        <div><strong>어려운 한자·명리 용어 0%</strong><span>초등학생도 한 번에 이해하는 쉬운 말로 풀어서 답해드려요</span></div>
+      </div>
+      <div class="value-item">
+        <span class="vi-icon">💬</span>
+        <div><strong>카톡처럼 하나씩 질문</strong><span>이직·연애·돈, 내가 진짜 궁금한 것만 골라 물어보세요</span></div>
+      </div>
+      <div class="value-item">
+        <span class="vi-icon">⚡</span>
+        <div><strong>기다림 없이 바로 답변</strong><span>만세력 원국 계산은 무료, 답변은 몇 초 안에</span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="section section-gold">
     <div class="sec-head">
       <h2 class="sec-title">1. 내 사주 정보 입력</h2>
@@ -701,6 +735,8 @@
       </div>
       <strong id="total-amount">990원</strong>
     </div>
+
+    <p class="pack-note">사주는 한 번에 끝나는 리포트가 아니라, 궁금할 때마다 물어보는 대화입니다. 990원으로 시작하고 질문이 더 필요할 때만 충전하세요.</p>
 
     <div class="card-preview">
       <img src="card-art.webp" alt="나만의 운명 카드 미리보기">
@@ -1196,7 +1232,8 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
       time: chatCtx.time,
       chart: chatCtx.chart,
       elements: chatCtx.elements,
-      tier: "lite"
+      tier: "lite",
+      tone: "easy"
     };
 
     try {
