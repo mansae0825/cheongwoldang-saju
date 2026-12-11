@@ -3,970 +3,851 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>청월당 · 2027 정미년 AI 사주 명리</title>
-<meta name="description" content="생년월일시만 입력하면 절입일·진태양시까지 계산해 내 사주 원국과 2027년 흐름을 정확히 짚어드립니다.">
+<title>청월당 · 500원 사주 문답</title>
+<meta name="description" content="남들 다 보는 뻔한 총운 말고, 지금 걸리는 거 하나만. 어려운 한자·용어 없이 동네 할아버지가 풀어서 짚어주는 500원 사주 문답.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="청월당 · 2027 정미년 AI 사주 명리">
-<meta property="og:description" content="만세력으로 정확히 세우는 내 사주 원국 · 오행 밸런스 무료 확인">
-<meta property="og:image" content="https://mansae0825.github.io/cheongwoldang-saju/assets/hero-grandpa.png">
+<meta property="og:title" content="청월당 · 500원 사주 문답">
+<meta property="og:description" content="남들 다 보는 뻔한 총운 말고, 지금 걸리는 거 하나만. 어려운 말 없이 풀어서 짚어주는 500원 사주 문답.">
+<meta property="og:image" content="https://mansae0825.github.io/cheongwoldang-saju/assets/hero-sumi.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta name="theme-color" content="#F4EFE6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23B91C1C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dongle:wght@700&family=Gowun+Dodum&family=Hahmlet:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FFFBF2;
-    --bg-elev: #FFFFFF;
-    --bg-card: #FFFFFF;
-    --bg-input: #FFFCF5;
-    --border: rgba(217, 119, 6, 0.24);
-    --border-soft: rgba(30, 36, 51, 0.09);
-    --text: #1E2433;
-    --text-muted: #586074;
-    --text-dim: #8A92A3;
-    --gold: #D97706;
-    --gold-bright: #B45309;
-    --gold-dim: rgba(217, 119, 6, 0.12);
-    --wood: #2E8B62;
-    --fire: #D9503C;
-    --earth: #B45309;
-    --metal: #6B7280;
-    --water: #3B6FD4;
-    --radius: 20px;
+    --hanji: #F4EFE6;
+    --hanji-deep: #EDE5D6;
+    --ink: #1C1917;
+    --ink-2: #3B342B;
+    --ink-3: #6E6152;
+    --line: #D6CEBF;
+    --line-2: #BFB3A0;
+    --seal: #B91C1C;
+    --seal-2: #8E1414;
+    --wood: #3B4A3A;
+    --fire: #8A3A2E;
+    --earth: #6B5326;
+    --metal: #4A4642;
+    --water: #2E3D4C;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
   html, body {
     margin: 0;
     padding: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Gowun Dodum", -apple-system, BlinkMacSystemFont, sans-serif;
-    line-height: 1.55;
+    background: var(--hanji);
+    color: var(--ink-2);
+    font-family: "Gowun Batang", serif;
+    font-size: 15.5px;
+    line-height: 1.85;
+    letter-spacing: -0.003em;
     overflow-x: hidden;
   }
-  body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
-  .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+  body { padding-bottom: 40px; }
 
-  /* Hero: full-bleed illustration + cream fade */
-  .hero {
-    position: relative;
-    min-height: 558px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 26px 18px 22px;
-    overflow: hidden;
-    background: #FFFBF2;
-    border-bottom: 1px solid rgba(217, 119, 6, 0.14);
-    isolation: isolate;
-  }
-  .hero-bg {
-    position: absolute;
+  /* 한지 결: 아주 옅은 섬유 질감 */
+  .grain {
+    position: fixed;
     inset: 0;
     z-index: 0;
-    background-image: url("assets/hero-grandpa.webp");
-    background-size: cover;
-    background-position: 22% 30%;
-    background-repeat: no-repeat;
-  }
-  .hero-fade {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
     pointer-events: none;
-    background: linear-gradient(180deg,
-      rgba(255, 251, 242, 0.34) 0%,
-      rgba(255, 251, 242, 0.08) 8%,
-      rgba(255, 251, 242, 0) 19%,
-      rgba(255, 251, 242, 0) 40%,
-      rgba(255, 251, 242, 0.24) 50%,
-      rgba(255, 251, 242, 0.62) 59%,
-      rgba(255, 251, 242, 0.90) 68%,
-      #FFFBF2 80%,
-      #FFFBF2 100%);
-  }
-  .hero-inner {
-    position: relative;
-    z-index: 2;
-    max-width: 528px;
-    margin: 0 auto;
-    width: 100%;
-  }
-  @media (min-width: 620px) {
-    .hero {
-      max-width: 560px;
-      margin: 0 auto;
-      border-radius: 0 0 22px 22px;
-    }
-    .hero-bg { background-position: 50% 50%; }
-    .hero h1 { font-size: 44px; }
-  }
-  .hero h1 {
-    margin: 0 0 6px;
-    font-family: "Dongle", "Gowun Dodum", sans-serif;
-    font-size: clamp(34px, 7.5vw, 44px);
-    font-weight: 700;
-    line-height: 1.18;
-    letter-spacing: -0.01em;
-    color: #241E16;
-    text-shadow: 0 0 16px rgba(255, 251, 242, 0.8);
-  }
-  .hero h1 em { font-style: normal; color: #D97706; }
-  .hero-nw { white-space: nowrap; }
-  .hero-sub {
-    margin: 0;
-    font-size: 15px;
-    color: #4F4839;
-    line-height: 1.62;
-    word-break: keep-all;
-    text-shadow: 0 0 14px rgba(255, 251, 242, 0.85);
-  }
-  .hero-sub strong { color: var(--gold-bright); }
-  .hero-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-  .hero-chips span {
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.94);
-    border: 1px solid rgba(217, 119, 6, 0.28);
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--gold-bright);
-    letter-spacing: -0.01em;
-    box-shadow: 0 2px 8px rgba(180, 83, 9, 0.08);
+    opacity: 0.5;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='240' height='240' filter='url(%23g)' opacity='0.38'/></svg>");
   }
 
-  /* Value: big keyword cards */
-  .value-strip { padding: 13px 14px 15px; }
-  .value-kicker {
+  .masthead, .sheet, .foot { position: relative; z-index: 1; }
+
+  h1, h2, .song { font-family: "Song Myung", serif; font-weight: 400; color: var(--ink); }
+  .hanja { font-family: "Hahmlet", serif; }
+
+  .masthead { max-width: 620px; margin: 0 auto; padding: 28px 22px 0; }
+  .brand {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin: 0 0 7px;
-    font-family: "Gowun Dodum", sans-serif;
+    gap: 13px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .seal {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    background: var(--seal);
+    color: #F8F2E7;
+    font-family: "Hahmlet", serif;
     font-size: 15px;
-    font-weight: 700;
-    line-height: 1.4;
-    letter-spacing: -0.01em;
-    color: var(--gold-bright);
-  }
-  .value-kicker::before {
-    content: "";
-    width: 16px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--gold);
-    flex: 0 0 auto;
-  }
-  .kw-grid { display: flex; flex-direction: column; gap: 8px; }
-  .kw-card {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 13px;
-    border-radius: 16px;
-    background: linear-gradient(140deg, #FFFFFF 0%, #FFFCF3 62%, #FFF7E6 100%);
-    border: 1px solid rgba(217, 119, 6, 0.18);
-    box-shadow: 0 6px 18px rgba(146, 94, 12, 0.08);
-    overflow: hidden;
-  }
-  .kw-card::after {
-    content: "";
-    position: absolute;
-    right: -26px;
-    top: -26px;
-    width: 92px;
-    height: 92px;
-    background: radial-gradient(circle, rgba(251, 191, 36, 0.22), transparent 68%);
-    pointer-events: none;
-  }
-  .kw-icon {
-    flex: 0 0 auto;
-    width: 54px;
-    height: 54px;
-    border-radius: 16px;
+    line-height: 1.02;
+    letter-spacing: -0.05em;
     display: grid;
     place-items: center;
-    background: linear-gradient(160deg, #FFF1CE 0%, #FFE3AE 100%);
-    border: 1px solid rgba(217, 119, 6, 0.22);
-    color: var(--gold-bright);
+    text-align: center;
+    padding: 4px 0;
+    transform: rotate(-1.8deg);
+    box-shadow: inset 0 0 0 2px rgba(248, 242, 231, 0.22);
   }
-  .kw-icon svg { width: 27px; height: 27px; display: block; }
-  .kw-body { min-width: 0; }
-  .kw-body strong {
+  .brand-text strong {
     display: block;
-    font-family: "Gowun Dodum", sans-serif;
+    font-family: "Song Myung", serif;
+    font-weight: 400;
     font-size: 20px;
-    font-weight: 700;
-    line-height: 1.35;
-    letter-spacing: -0.02em;
-    color: var(--text);
+    letter-spacing: 0.08em;
+    color: var(--ink);
   }
-  .kw-body strong em { font-style: normal; color: #D97706; }
-  .kw-body span { display: block; margin-top: 3px; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+  .brand-text span {
+    display: block;
+    margin-top: 3px;
+    font-family: "Hahmlet", serif;
+    font-size: 10.5px;
+    letter-spacing: 0.24em;
+    color: var(--ink-3);
+  }
 
-  /* Value: old vs AI comparison */
-  .cmp-card { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-soft); }
-  .cmp-title {
-    margin: 0 0 10px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--text-dim);
+  h1 {
+    margin: 26px 0 0;
+    font-size: clamp(27px, 7.2vw, 35px);
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    word-break: keep-all;
   }
-  .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .cmp-label {
-    padding: 7px 8px;
-    border-radius: 10px;
-    text-align: center;
-    font-size: 12.5px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
+  h1 em { font-style: normal; color: var(--seal); }
+
+  .lede {
+    margin: 14px 0 0;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--ink-3);
+    word-break: keep-all;
   }
-  .cmp-label.old { background: #F4F4F2; border: 1px solid #E7E5E0; color: #7A8290; }
-  .cmp-label.new { background: #FFF1D6; border: 1px solid #F5C36B; color: var(--gold-bright); }
-  .cmp-cell {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 7px 8px;
-    border-radius: 10px;
-    font-size: 12.5px;
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: -0.01em;
+
+  .portrait {
+    position: relative;
+    margin: 26px 0 0;
+    border: 1.5px solid var(--ink);
+    padding: 7px;
   }
-  .cmp-cell.old { background: #FAFAF8; border: 1px solid #ECEAE5; color: #7A8290; }
-  .cmp-cell.new { background: #FFFBF1; border: 1px solid #F6D79A; color: #4A3A20; }
-  .cmp-cell .mark {
-    flex: 0 0 auto;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
+  .portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: cover;
+    object-position: 68% 20%;
+    border: 1px solid var(--line-2);
+  }
+  .portrait::after {
+    content: "淸";
+    position: absolute;
+    right: -9px;
+    bottom: -9px;
+    width: 30px;
+    height: 30px;
     display: grid;
     place-items: center;
-    font-size: 9px;
-    font-weight: 900;
-    line-height: 1;
-  }
-  .cmp-cell.old .mark { background: #FDECEA; color: #D9503C; }
-  .cmp-cell.new .mark { background: #E6F6EE; color: #15803D; }
-  .why-card {
-    margin-top: 12px;
-    padding: 13px 14px 14px;
-    border-radius: 16px;
-    background: linear-gradient(150deg, #FFFCF2 0%, #FFF6E2 100%);
-    border: 1px solid rgba(217, 119, 6, 0.16);
-  }
-  .why-title {
-    margin: 0 0 6px;
-    font-family: "Gowun Dodum", sans-serif;
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 1.4;
-    letter-spacing: -0.02em;
-    color: var(--gold-bright);
-  }
-  .why-body {
-    margin: 0;
-    font-size: 13px;
-    line-height: 1.72;
-    color: #57503F;
-    word-break: keep-all;
-  }
-  .why-body strong { color: #8A5A12; font-weight: 700; }
-  .pack-note { margin: 10px 2px 0; font-size: 11.5px; line-height: 1.55; color: var(--text-dim); }
-
-  /* First-screen preview chat */
-  .pv-wrap { margin-top: 14px; }
-  .pv-title {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin: 0 0 8px;
-    font-family: "Gowun Dodum", sans-serif;
+    background: var(--seal);
+    color: #F8F2E7;
+    font-family: "Hahmlet", serif;
     font-size: 16px;
-    font-weight: 700;
-    line-height: 1.4;
-    color: var(--gold-bright);
-    letter-spacing: -0.02em;
+    transform: rotate(-3deg);
+    box-shadow: 0 0 0 3px var(--hanji);
   }
-  .pv-chat {
-    border-radius: 18px;
-    background: #FFFCF4;
-    border: 1px solid rgba(217, 119, 6, 0.2);
-    box-shadow: 0 8px 22px rgba(146, 94, 12, 0.09);
-    overflow: hidden;
+  .portrait-cap {
+    margin: 10px 0 0;
+    text-align: right;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
   }
-  .pv-head {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 9px 13px;
-    background: linear-gradient(180deg, #FFF7E6 0%, #FFEED2 100%);
-    border-bottom: 1px solid rgba(217, 119, 6, 0.16);
+
+  .sheet { max-width: 620px; margin: 0 auto; padding: 0 22px; }
+
+  .rule {
+    height: 4px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--line-2);
+    margin: 40px 0 20px;
   }
-  .pv-head img {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #FFFFFF;
-    box-shadow: 0 1px 4px rgba(120, 80, 10, 0.18);
-  }
-  .pv-head strong { display: block; font-size: 12.5px; font-weight: 800; line-height: 1.2; color: #8A5A12; }
-  .pv-head span { display: block; margin-top: 1px; font-size: 10px; color: #8C8271; }
-  .pv-body {
-    padding: 13px 11px 3px;
-    background: radial-gradient(120% 90% at 100% 0%, #FFF7E8 0%, #FFFBF2 62%);
-  }
-  .pv-row { display: flex; align-items: flex-end; gap: 6px; margin-bottom: 9px; }
-  .pv-row.me { justify-content: flex-end; }
-  .pv-av {
-    width: 27px;
-    height: 27px;
-    border-radius: 50%;
-    object-fit: cover;
+
+  .sec-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px; }
+  .sec-seal {
     flex: 0 0 auto;
-    border: 1.5px solid #FFF1D6;
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    background: var(--seal);
+    color: #F8F2E7;
+    font-family: "Hahmlet", serif;
+    font-size: 13px;
+    transform: rotate(-2deg);
   }
-  .pv-bubble {
-    max-width: 79%;
-    padding: 8px 11px;
+  .sec h2 {
+    margin: 0;
+    font-size: clamp(20px, 5.4vw, 25px);
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+  }
+  .sec-sub {
+    flex: 1 1 100%;
+    margin: 7px 0 0 34px;
     font-size: 12.5px;
-    line-height: 1.55;
-    letter-spacing: -0.01em;
-    word-break: keep-all;
-  }
-  .pv-bubble.me {
-    background: #FEE500;
-    color: #3B2A12;
-    border-radius: 13px 13px 4px 13px;
-    box-shadow: 0 2px 6px rgba(180, 120, 0, 0.14);
-    font-weight: 600;
-  }
-  .pv-bubble.dosa {
-    background: #FFFFFF;
-    color: #3A3428;
-    border: 1px solid rgba(217, 119, 6, 0.18);
-    border-radius: 13px 13px 13px 4px;
-    box-shadow: 0 2px 8px rgba(146, 94, 12, 0.07);
-  }
-  .pv-note {
-    margin: 0;
-    padding: 7px 12px 11px;
-    font-size: 10.5px;
-    line-height: 1.45;
-    color: #8A92A3;
-    text-align: center;
+    line-height: 1.6;
+    color: var(--ink-3);
   }
 
-  /* Card Sections */
-  .section {
-    margin-top: 12px;
-    background: var(--bg-elev);
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius);
-    padding: 15px;
-    box-shadow: 0 4px 18px rgba(120, 88, 24, 0.06);
-  }
-  .section-gold {
-    border-color: rgba(217, 119, 6, 0.18);
-    background: linear-gradient(180deg, #FFFDF8 0%, #FFFFFF 100%);
-  }
-  .hidden { display: none; }
-  .sec-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .sec-title {
-    margin: 0;
-    font-family: "Gowun Dodum", sans-serif;
-    font-size: 19px;
-    font-weight: 700;
-    line-height: 1.35;
-    letter-spacing: -0.02em;
-    color: var(--gold-bright);
-  }
-  .sec-sub { font-size: 12px; color: var(--text-muted); }
-  @media (max-width: 480px) {
-    .sec-head { flex-wrap: wrap; row-gap: 3px; }
-    .sec-sub { flex: 1 1 100%; }
-  }
+  .prose { margin: 15px 0 0; font-size: 15px; line-height: 1.95; word-break: keep-all; color: var(--ink-2); }
+  .prose + .prose { margin-top: 11px; }
+  .prose strong { color: var(--ink); font-weight: 700; }
 
-  /* Form */
-  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  /* 문답지 */
+  .qa-sheet { margin-top: 18px; border-top: 1px solid var(--line-2); }
+  .qa-row {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 11px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .qa-label {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--seal);
+    color: var(--seal);
+    font-family: "Song Myung", serif;
+    font-size: 12.5px;
+    line-height: 1;
+    margin-top: 2px;
+  }
+  .qa-row p { margin: 0; font-size: 15px; line-height: 1.9; word-break: keep-all; }
+  .qa-row.q p { color: var(--ink); font-weight: 700; }
+  .fine { margin: 11px 0 0; font-size: 11.5px; line-height: 1.7; color: var(--ink-3); word-break: keep-all; }
+
+  /* 사주 적는 곳 */
+  .form { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .field.full { grid-column: 1 / -1; }
-  label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
-  input[type="text"], input[type="date"], input[type="time"] {
+  .field label { font-size: 12px; letter-spacing: 0.06em; color: var(--ink-3); }
+  .field input {
     width: 100%;
-    height: 44px;
-    padding: 0 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border-soft);
-    background: var(--bg-input);
-    color: var(--text);
-    font-family: inherit;
+    height: 40px;
+    padding: 0 2px;
+    border: 0;
+    border-bottom: 1px solid var(--line-2);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: "Gowun Batang", serif;
     font-size: 16px;
     outline: none;
+    -webkit-appearance: none;
+    appearance: none;
   }
-  input:focus { border-color: var(--gold); }
+  .field input:focus { border-bottom-color: var(--seal); }
+  .field input[type="date"], .field input[type="time"] { font-size: 15px; }
 
   .seg {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    background: var(--bg-input);
-    padding: 4px;
-    border-radius: 10px;
-    border: 1px solid var(--border-soft);
-    height: 44px;
+    height: 40px;
+    border: 1px solid var(--line-2);
   }
   .seg button {
     border: 0;
-    border-radius: 7px;
     background: transparent;
-    color: var(--text-muted);
-    font-size: 13px;
-    font-weight: 600;
+    color: var(--ink-3);
+    font-family: "Gowun Batang", serif;
+    font-size: 14px;
     cursor: pointer;
-    font-family: inherit;
   }
-  .seg button.active {
-    background: var(--gold-dim);
-    color: var(--gold-bright);
-    border: 1px solid rgba(217, 119, 6, 0.35);
-  }
+  .seg button + button { border-left: 1px solid var(--line-2); }
+  .seg button.active { background: var(--ink); color: var(--hanji); }
 
-  .check-row {
+  .checks {
+    grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
-    margin-top: 10px;
+    gap: 8px 20px;
     font-size: 13px;
-    color: var(--text-muted);
+    color: var(--ink-2);
   }
-  .check-row label {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    cursor: pointer;
+  .checks label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+  input[type="checkbox"] {
+    accent-color: var(--seal);
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    flex: 0 0 auto;
   }
-  .check-row input[type="checkbox"] { accent-color: var(--gold); width: 16px; height: 16px; }
 
   .btn-primary {
-    margin-top: 14px;
+    display: block;
     width: 100%;
-    height: 50px;
-    border: 0;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
-    color: #3B2408;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 800;
+    height: 52px;
+    margin-top: 24px;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: var(--ink);
+    color: #F6F1E6;
+    font-family: "Song Myung", serif;
+    font-size: 16.5px;
+    letter-spacing: 0.14em;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.28);
+    position: relative;
+    box-shadow: none;
   }
-  .btn-primary:active { transform: scale(0.99); }
+  .btn-primary:active { background: #000; }
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--seal);
+  }
+  .btn-primary:disabled { opacity: 0.6; cursor: default; }
 
-  /* 4 Pillars */
-  .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .pillar {
-    background: var(--bg-card);
-    border: 1px solid var(--border-soft);
-    border-radius: 12px;
-    padding: 10px 6px;
-    text-align: center;
+  /* 사주 원국 표 */
+  .pillars {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--ink);
+    border-left: 1px solid var(--line-2);
   }
-  .pillar.day-master { border-color: rgba(217, 119, 6, 0.5); background: #FFFCF5; }
-  .p-label { font-size: 11px; color: var(--text-dim); margin-bottom: 6px; }
-  .p-ten { font-size: 11px; color: var(--gold); min-height: 16px; margin-bottom: 4px; font-weight: 600; }
+  .pillar {
+    padding: 9px 3px 10px;
+    text-align: center;
+    border-right: 1px solid var(--line-2);
+    border-bottom: 1px solid var(--line-2);
+    background: transparent;
+    border-radius: 0;
+    position: relative;
+  }
+  .pillar.day-master { background: rgba(185, 28, 28, 0.05); }
+  .pillar.day-master::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--seal);
+  }
+  .p-label { font-size: 10.5px; letter-spacing: 0.04em; color: var(--ink-3); }
+  .pillar.day-master .p-label { color: var(--seal); }
+  .p-ten { font-size: 10.5px; color: var(--ink-3); min-height: 15px; margin: 3px 0 5px; }
   .char-box {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 8px 4px;
-    border-radius: 10px;
-    margin-bottom: 6px;
-    background: #FFFBF2;
+    gap: 1px;
+    padding: 2px 0 4px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
   }
-  .char-hanja { font-family: "Hahmlet", serif; font-size: 24px; font-weight: 700; line-height: 1.1; }
-  .char-kor { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-  .p-branch-ten { font-size: 11px; color: var(--text-muted); }
+  .char-hanja { font-family: "Hahmlet", serif; font-size: 30px; font-weight: 600; line-height: 1.15; }
+  .char-kor { font-size: 11px; color: var(--ink-3); }
+  .p-branch-ten { font-size: 10.5px; color: var(--ink-3); }
 
   .el-목 { color: var(--wood); } .el-화 { color: var(--fire); } .el-토 { color: var(--earth); } .el-금 { color: var(--metal); } .el-수 { color: var(--water); }
-  .bg-목 { background: rgba(76, 175, 130, 0.14); border: 1px solid rgba(76, 175, 130, 0.35); }
-  .bg-화 { background: rgba(224, 90, 71, 0.14); border: 1px solid rgba(224, 90, 71, 0.35); }
-  .bg-토 { background: rgba(217, 164, 65, 0.14); border: 1px solid rgba(217, 164, 65, 0.35); }
-  .bg-금 { background: rgba(200, 206, 216, 0.12); border: 1px solid rgba(200, 206, 216, 0.32); }
-  .bg-수 { background: rgba(75, 123, 229, 0.14); border: 1px solid rgba(75, 123, 229, 0.35); }
+  .bg-목, .bg-화, .bg-토, .bg-금, .bg-수 { background: transparent; border: 0; }
 
-  .oheng-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
-  .oh-row { display: grid; grid-template-columns: 44px 1fr 48px; align-items: center; gap: 10px; font-size: 12px; }
-  .oh-track { height: 9px; background: rgba(30, 36, 51, 0.08); border-radius: 999px; overflow: hidden; }
-  .oh-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
-  .oh-pct { text-align: right; font-family: "JetBrains Mono", monospace; color: var(--text-muted); font-size: 11px; }
+  .oheng-list { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .oh-row { display: grid; grid-template-columns: 52px 1fr 44px; align-items: center; gap: 10px; font-size: 12.5px; }
+  .oh-track { height: 5px; background: rgba(28, 25, 23, 0.10); overflow: hidden; border-radius: 0; }
+  .oh-fill { height: 100%; border-radius: 0; transition: width 0.35s ease; }
+  .oh-pct { text-align: right; font-family: "Hahmlet", serif; font-size: 11.5px; color: var(--ink-3); }
 
   .summary-box {
-    margin-top: 14px;
-    padding: 14px 15px;
-    border-radius: 12px;
-    background: #FFFBF2;
-    border: 1px solid rgba(217, 119, 6, 0.16);
+    margin-top: 22px;
+    padding: 16px 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--line-2);
+    border-radius: 0;
+    background: transparent;
     font-size: 15px;
-    line-height: 1.7;
-    color: var(--text);
+    line-height: 1.95;
+    color: var(--ink-2);
+    word-break: keep-all;
   }
-  .summary-box strong { color: var(--gold-bright); }
+  .summary-box strong { color: var(--ink); font-weight: 700; }
 
-  /* Pricing */
-  .tier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 480px) { .tier-grid { grid-template-columns: 1fr; } }
+  /* 복채 */
+  .ledger { margin-top: 18px; }
   .tier {
-    background: var(--bg-card);
-    border: 1px solid var(--border-soft);
-    border-radius: 18px;
-    padding: 14px;
+    display: block;
+    position: relative;
+    padding: 18px 0;
+    border-top: 1px solid var(--line-2);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
     cursor: pointer;
-    box-shadow: 0 2px 10px rgba(120, 88, 24, 0.05);
   }
-  .tier.selected {
-    border-color: var(--gold);
-    background: linear-gradient(180deg, rgba(245, 158, 11, 0.10) 0%, #FFFFFF 100%);
-  }
-  .tier-badge {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: var(--gold);
-    color: #161107;
-    margin-bottom: 6px;
-  }
-  .tier-badge.lite { background: #FFF3DC; color: #8A5A0B; }
-  .tier-name { font-family: "Gowun Dodum", sans-serif; font-size: 17px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; margin-bottom: 4px; }
-  .tier-price { font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 700; color: var(--gold-bright); margin-bottom: 8px; }
-  .tier-price span { font-size: 12px; color: var(--text-dim); text-decoration: line-through; margin-left: 6px; font-weight: 400; }
-  .tier ul { margin: 0; padding-left: 16px; font-size: 12.5px; color: var(--text-muted); }
-  .tier li + li { margin-top: 3px; }
-  .tier-grid { grid-template-columns: 1fr; }
+  .ledger .tier:last-child { border-bottom: 1px solid var(--line-2); }
   .tier.locked { cursor: default; }
-  .pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; align-items: start; }
-  @media (max-width: 480px) { .pack-grid { grid-template-columns: 1fr; } }
-  .tier.hot {
-    border-color: rgba(234, 88, 12, 0.35);
-    background: linear-gradient(180deg, rgba(249, 115, 22, 0.08) 0%, #FFFFFF 100%);
-    box-shadow: 0 8px 26px rgba(234, 88, 12, 0.12);
+  .tier.selected { background: rgba(185, 28, 28, 0.035); }
+  .tier.selected::after {
+    content: "定";
+    position: absolute;
+    top: 16px;
+    right: 2px;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--seal);
+    color: var(--seal);
+    font-family: "Hahmlet", serif;
+    font-size: 14px;
+    line-height: 1;
+    transform: rotate(-7deg);
+    opacity: 0.92;
   }
-  .hot-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
+  .tier-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-right: 36px; }
+  .tier-badge, .hot-badge {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 1px 6px;
+    border: 1px solid rgba(185, 28, 28, 0.45);
+    border-radius: 0;
+    background: transparent;
+    color: var(--seal);
+    font-family: "Hahmlet", serif;
     font-size: 10.5px;
-    font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
-    color: #FFFFFF;
-    margin-bottom: 6px;
-    letter-spacing: 0.02em;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
   }
-  .tier-per { margin-top: 2px; font-size: 11.5px; font-weight: 700; color: #15803D; }
-  .tier-per em { font-style: normal; color: #C2410C; }
-  .tier-note { font-size: 10.5px; font-weight: 700; color: var(--gold); margin-left: 4px; }
-  .pack-thumb {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px dashed rgba(30, 36, 51, 0.10);
-    font-size: 11px;
-    color: var(--text-muted);
-  }
-  .pack-thumb img { width: 54px; height: 38px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+  .hot-badge { background: var(--seal); border-color: var(--seal); color: #F8F2E7; }
+  .tier-name { font-family: "Song Myung", serif; font-size: 19px; color: var(--ink); line-height: 1.4; }
+  .tier-note { font-family: "Hahmlet", serif; font-size: 11px; letter-spacing: 0.1em; color: var(--seal); margin-left: 6px; }
+  .tier-price { font-family: "Song Myung", serif; font-size: 19px; color: var(--seal); white-space: nowrap; }
+  .tier-per { margin-top: 3px; font-size: 12.5px; color: var(--ink-3); }
+  .tier-per em { font-style: normal; color: var(--seal); }
+  .tier ul { margin: 10px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.8; color: var(--ink-2); }
+  .tier li { position: relative; padding-left: 12px; }
+  .tier li + li { margin-top: 2px; }
+  .tier li::before { content: "·"; position: absolute; left: 2px; color: var(--ink-3); }
+  .tier li strong { color: var(--ink); font-weight: 700; }
+
   .total-line {
-    margin-top: 12px;
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: #FFFBF2;
-    border: 1px solid rgba(217, 119, 6, 0.18);
+    margin-top: 20px;
+    padding: 14px 0;
+    border-top: 1px dotted var(--line-2);
+    border-bottom: 1px dotted var(--line-2);
+    border-radius: 0;
+    background: transparent;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
   }
-  .tl-label { display: block; font-size: 12px; color: var(--text-muted); }
-  .tl-detail { display: block; font-size: 11px; color: var(--text-dim); margin-top: 2px; }
-  .total-line strong { font-family: "JetBrains Mono", monospace; font-size: 19px; color: var(--gold-bright); white-space: nowrap; }
+  .tl-label { display: block; font-size: 12.5px; letter-spacing: 0.05em; color: var(--ink-3); }
+  .tl-detail { display: block; margin-top: 3px; font-size: 11.5px; color: var(--ink-3); line-height: 1.6; }
+  .total-line strong { font-family: "Song Myung", serif; font-size: 22px; font-weight: 400; color: var(--seal); white-space: nowrap; }
 
-  /* Chat (Pickle style) */
-  .chat-panel { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
-  .chat-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-  .chat-avatar {
-    width: 42px; height: 42px; border-radius: 50%; flex: 0 0 auto; overflow: hidden;
-    background: #FFF6E5;
-    border: 2px solid #FFF1D6;
-    box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.22), 0 4px 14px rgba(245, 158, 11, 0.16);
-  }
-  .chat-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .chat-who { font-size: 13.5px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; }
-  .chat-live { font-size: 10.5px; font-weight: 700; color: #15803D; display: inline-flex; align-items: center; gap: 4px; }
-  .chat-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #22A06B; box-shadow: 0 0 6px rgba(34, 160, 107, 0.6); }
-  .chat-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
-  .chat-sub strong { color: var(--gold-bright); }
-  .chat-shop { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
-  .chat-shop-label { font-size: 11px; color: var(--text-dim); font-weight: 600; }
-  .shop-pill {
-    border: 1px solid rgba(30, 36, 51, 0.10); background: #FFFFFF; color: var(--text-muted);
-    font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 5px 9px; border-radius: 999px; cursor: pointer;
-  }
-  .shop-pill em { font-style: normal; color: #C2410C; font-size: 10.5px; }
-  .shop-pill.hot { border-color: rgba(234, 88, 12, 0.4); background: #FFF3EA; color: #C2410C; }
-  .chat-log {
-    display: flex; flex-direction: column; gap: 12px;
-    max-height: 480px; overflow-y: auto; padding: 4px 2px 8px; scroll-behavior: smooth;
-  }
-  .chat-log, .bubble.assistant .chat-report { scrollbar-width: thin; scrollbar-color: rgba(217, 119, 6, 0.35) transparent; }
-  .chat-log::-webkit-scrollbar, .bubble.assistant .chat-report::-webkit-scrollbar { width: 6px; }
-  .chat-log::-webkit-scrollbar-track, .bubble.assistant .chat-report::-webkit-scrollbar-track { background: transparent; }
-  .chat-log::-webkit-scrollbar-thumb, .bubble.assistant .chat-report::-webkit-scrollbar-thumb { background: rgba(217, 119, 6, 0.35); border-radius: 999px; }
-  .msg { display: flex; gap: 8px; align-items: flex-end; }
-  .msg.user { justify-content: flex-end; }
-  .msg-avatar {
-    width: 28px; height: 28px; border-radius: 50%; flex: 0 0 auto; overflow: hidden;
-    background: #FFF6E5;
-    border: 1px solid #FFE9C4;
-  }
-  .msg-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .bubble { max-width: 86%; padding: 12px 15px; border-radius: 16px; font-size: 15.5px; line-height: 1.75; word-break: keep-all; }
-  .bubble.assistant { background: #FFFFFF; border: 1px solid rgba(30, 36, 51, 0.09); border-bottom-left-radius: 5px; color: var(--text); box-shadow: 0 2px 8px rgba(120, 88, 24, 0.05); }
-  .bubble.assistant p { margin: 0 0 11px; }
-  .bubble.assistant p:last-child { margin-bottom: 0; }
-  .bubble.assistant strong { color: var(--gold-bright); }
-  .bubble.assistant h3 { margin: 16px 0 6px; font-family: "Gowun Dodum", sans-serif; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: var(--gold-bright); }
-  .bubble.assistant h3:first-child { margin-top: 0; }
-  .bubble.assistant ul { margin: 0 0 11px; padding-left: 17px; font-size: 15.5px; line-height: 1.75; }
-  .bubble.assistant li { margin-bottom: 4px; }
-  .bubble.assistant .chat-report { max-height: 320px; overflow-y: auto; }
-  .bubble.user { background: linear-gradient(135deg, #FBBF24, #F59E0B); color: #3B2408; border-bottom-right-radius: 5px; font-weight: 600; }
-  .typing { display: inline-flex; gap: 4px; padding: 4px 2px; }
-  .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); opacity: 0.45; animation: blob 1.1s infinite; }
-  .typing i:nth-child(2) { animation-delay: 0.15s; }
-  .typing i:nth-child(3) { animation-delay: 0.3s; }
-  @keyframes blob { 0%, 80%, 100% { transform: translateY(0); opacity: 0.35; } 40% { transform: translateY(-4px); opacity: 1; } }
-  .sys-msg {
-    align-self: center; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--gold-bright);
-    background: #FFF7E8; border: 1px solid rgba(217, 119, 6, 0.20); border-radius: 999px;
-    padding: 6px 12px; max-width: 92%;
-  }
-  .chat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 10px; }
-  .chip {
-    border: 1px solid rgba(217, 119, 6, 0.22); background: #FFFCF5; color: var(--gold-bright);
-    font-family: inherit; font-size: 12px; font-weight: 600; padding: 7px 11px; border-radius: 999px;
-    cursor: pointer; text-align: left; line-height: 1.35;
-  }
-  .chip:active { transform: scale(0.98); }
-  .chat-input-row { display: flex; gap: 8px; }
-  #chat-input {
-    flex: 1; min-width: 0; height: 44px; border-radius: 12px; border: 1px solid var(--border-soft);
-    background: var(--bg-input); color: var(--text); padding: 0 13px; font-family: inherit; font-size: 16px; outline: none;
-  }
-  #chat-input:focus { border-color: var(--gold); }
-  #chat-send {
-    width: 64px; height: 44px; border: 0; border-radius: 12px; flex: 0 0 auto;
-    background: linear-gradient(135deg, #FBBF24, #F59E0B); color: #3B2408;
-    font-family: inherit; font-weight: 800; font-size: 13.5px; cursor: pointer;
-  }
-  #chat-send:disabled { opacity: 0.45; cursor: default; }
-  .chat-limit {
-    margin-top: 10px; padding: 12px 13px; border-radius: 12px;
-    background: #FFF7E8; border: 1px solid rgba(217, 119, 6, 0.20);
-    font-size: 12.5px; color: #6B4A16; line-height: 1.55;
-  }
-  .chat-limit strong { color: var(--gold-bright); }
-  .pack-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-  @media (max-width: 400px) { .pack-mini { grid-template-columns: 1fr; } }
-  .pack-mini button {
-    display: flex; flex-direction: column; gap: 2px; text-align: left;
-    padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border-soft);
-    background: #FFFFFF; color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
-  }
-  .pack-mini button span { font-size: 10.5px; font-weight: 600; color: var(--text-muted); }
-  .pack-mini button.hot { border-color: rgba(234, 88, 12, 0.4); background: #FFF3EA; }
-  .pack-mini button.hot span { color: #C2410C; }
+  .pack-note { margin: 14px 0 0; font-size: 12.5px; line-height: 1.8; color: var(--ink-3); word-break: keep-all; }
 
-  .card-preview {
-    margin-top: 14px;
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    position: relative;
-  }
-  .card-preview img { display: block; width: 100%; max-height: 240px; object-fit: cover; opacity: 1; }
-  .card-preview-cap {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: flex-end;
-    padding: 14px;
-    background: linear-gradient(180deg, rgba(255,251,242,0) 38%, rgba(255,248,235,0.97) 100%);
-    font-size: 13px;
-    color: var(--gold-bright);
-    font-weight: 700;
-    word-break: keep-all;
-  }
-
-  .loading-box {
-    margin-top: 14px;
-    padding: 20px 16px;
-    border-radius: 14px;
-    background: #FFF7E8;
-    border: 1px solid rgba(217, 119, 6, 0.18);
-    text-align: center;
-  }
-  .spinner {
-    width: 34px;
-    height: 34px;
-    margin: 0 auto 12px;
-    border-radius: 50%;
-    border: 3px solid rgba(217, 119, 6, 0.18);
-    border-top-color: var(--gold);
-    animation: spin 0.9s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .loading-title { font-size: 14px; font-weight: 700; color: var(--gold-bright); }
-  .loading-sub { margin-top: 7px; font-size: 12.5px; color: var(--text-muted); }
-  .err-box {
-    margin-top: 14px;
-    padding: 14px;
-    border-radius: 12px;
-    background: #FEF1EF;
-    border: 1px solid rgba(217, 80, 60, 0.32);
-    font-size: 13px;
-    line-height: 1.5;
-    color: #A33A2C;
-  }
-  .err-box strong { display: block; margin-bottom: 4px; color: #8A2A1E; }
-  .consent-box {
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(217, 119, 6, 0.18);
-  }
-  .consent-check {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--text);
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .consent-check input[type="checkbox"] {
-    accent-color: var(--gold);
-    width: 17px;
-    height: 17px;
-    margin: 2px 0 0;
-    flex: 0 0 auto;
-  }
+  /* 동의 */
+  .consent-box { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line-2); }
+  .consent-check { display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; color: var(--ink); cursor: pointer; line-height: 1.6; }
+  .consent-check input { margin-top: 3px; }
   .consent-toggle {
-    margin: 8px 0 0 25px;
+    margin: 9px 0 0 24px;
     padding: 0;
     border: 0;
     background: none;
-    color: var(--gold);
     font-family: inherit;
     font-size: 12px;
-    font-weight: 600;
+    color: var(--ink-3);
     text-decoration: underline;
+    text-underline-offset: 3px;
     cursor: pointer;
   }
   .consent-text {
-    margin: 10px 0 0 25px;
-    padding: 12px 13px;
-    border-radius: 10px;
-    background: #FDF8EE;
-    border: 1px solid rgba(30, 36, 51, 0.08);
+    margin: 11px 0 0 24px;
+    padding: 2px 0 2px 12px;
+    border-left: 2px solid var(--line-2);
+    border-radius: 0;
+    background: transparent;
     font-size: 12px;
-    line-height: 1.6;
-    color: var(--text-muted);
+    line-height: 1.8;
+    color: var(--ink-3);
   }
-  .consent-text p { margin: 0 0 8px; font-size: 12px; color: var(--text-muted); }
+  .consent-text p { margin: 0 0 8px; font-size: 12px; color: var(--ink-3); }
   .consent-text p:last-child { margin-bottom: 0; }
-  .consent-text strong { color: var(--gold-bright); font-weight: 600; }
-  .consent-warn {
-    margin-top: 10px;
-    font-size: 12.5px;
-    color: #C2410C;
-    font-weight: 600;
+  .consent-text strong { color: var(--ink-2); font-weight: 700; }
+  .consent-warn { margin-top: 11px; font-size: 12.5px; font-weight: 700; color: var(--seal); }
+
+  .loading-box {
+    margin-top: 24px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line-2);
+    border-bottom: 1px solid var(--line-2);
+    border-radius: 0;
+    background: transparent;
+    text-align: center;
   }
-  .card-inline {
-    margin-bottom: 16px;
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    position: relative;
+  .spinner {
+    width: 26px;
+    height: 26px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(28, 25, 23, 0.16);
+    border-top-color: var(--ink);
+    animation: spin 1.1s linear infinite;
   }
-  .card-inline img { display: block; width: 100%; max-height: 260px; object-fit: cover; opacity: 1; }
-  .card-inline .cap {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: flex-end;
-    padding: 14px;
-    background: linear-gradient(180deg, rgba(255,251,242,0) 38%, rgba(255,248,235,0.97) 100%);
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--gold-bright);
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-title { font-family: "Song Myung", serif; font-size: 15px; color: var(--ink); }
+  .loading-sub { margin-top: 8px; font-size: 12px; line-height: 1.7; color: var(--ink-3); }
+
+  .err-box {
+    margin-top: 20px;
+    padding: 4px 0 4px 13px;
+    border-left: 3px solid var(--seal);
+    border-radius: 0;
+    background: transparent;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--seal-2);
   }
-  .report-body { font-size: 15.5px; line-height: 1.75; color: var(--text); word-break: keep-all; }
+  .err-box strong { display: block; margin-bottom: 3px; font-family: "Song Myung", serif; font-weight: 400; font-size: 14px; color: var(--seal); }
+
+  /* 리포트 */
+  .report-body { font-size: 15.5px; line-height: 1.95; color: var(--ink-2); word-break: keep-all; }
   .report-body h3 {
-    margin: 24px 0 9px;
-    font-family: "Gowun Dodum", sans-serif;
-    font-size: 17px;
-    line-height: 1.4;
-    letter-spacing: -0.02em;
-    font-weight: 700;
-    color: var(--gold-bright);
+    margin: 30px 0 10px;
+    padding-left: 14px;
+    position: relative;
+    font-family: "Song Myung", serif;
+    font-size: 18.5px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+  .report-body h3::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 6px;
+    height: 6px;
+    background: var(--seal);
   }
   .report-body h3:first-child { margin-top: 0; }
   .report-body p { margin: 0 0 14px; }
-  .report-body ul { margin: 0 0 16px; padding-left: 18px; }
-  .report-body ol { margin: 0 0 16px; padding-left: 20px; }
-  .report-body li { margin-bottom: 8px; }
-  .report-body strong { color: var(--gold-bright); font-weight: 700; }
-  .report-body hr { border: 0; border-top: 1px solid var(--border-soft); margin: 18px 0; }
-  .report-body table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 13px; }
-  .report-body th, .report-body td { border: 1px solid rgba(30, 36, 51, 0.12); padding: 7px 9px; text-align: left; }
-  .report-body th { background: #FFF7E8; }
-  .report-note { margin: 18px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--text-dim); }
-  .btn-ghost {
-    margin-top: 16px;
-    width: 100%;
-    height: 44px;
-    border-radius: 12px;
+  .report-body ul, .report-body ol { margin: 0 0 16px; padding: 0; list-style: none; }
+  .report-body li { position: relative; padding-left: 14px; margin-bottom: 7px; }
+  .report-body li::before { content: "—"; position: absolute; left: 0; color: var(--line-2); }
+  .report-body strong { color: var(--ink); font-weight: 700; box-shadow: inset 0 -0.45em 0 rgba(185, 28, 28, 0.10); }
+  .report-body hr { border: 0; border-top: 1px solid var(--line-2); margin: 20px 0; }
+  .report-body table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px; }
+  .report-body th, .report-body td { border: 1px solid var(--line-2); padding: 7px 9px; text-align: left; }
+  .report-body th { background: rgba(28, 25, 23, 0.04); color: var(--ink); font-weight: 700; }
+  .report-note { margin: 20px 0 0; font-size: 11.5px; line-height: 1.8; color: var(--ink-3); word-break: keep-all; }
+
+  .card-inline { margin: 0 0 24px; padding: 6px; border: 1.5px solid var(--ink); border-radius: 0; background: transparent; }
+  .card-inline .card-face { padding: 20px 16px 18px; border: 1px solid var(--line-2); text-align: center; }
+  .card-top { display: block; font-family: "Hahmlet", serif; font-size: 10.5px; letter-spacing: 0.3em; color: var(--ink-3); }
+  #card-cap { display: block; margin: 8px 0 12px; font-family: "Song Myung", serif; font-size: 22px; color: var(--ink); line-height: 1.4; }
+  .card-seal { display: inline-grid; place-items: center; width: 27px; height: 27px; background: var(--seal); color: #F8F2E7; font-family: "Hahmlet", serif; font-size: 11px; }
+
+  /* 문답 */
+  .chat-panel { margin-top: 38px; padding-top: 24px; border-top: 1px solid var(--ink); }
+  .chat-head { display: flex; align-items: center; gap: 12px; }
+  .chat-avatar { flex: 0 0 auto; width: 44px; height: 44px; overflow: hidden; border: 1px solid var(--line-2); border-radius: 0; background: var(--hanji-deep); }
+  .chat-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .chat-who { display: flex; align-items: center; gap: 8px; font-family: "Song Myung", serif; font-size: 15px; color: var(--ink); }
+  .chat-live { padding: 1px 5px; border: 1px solid rgba(185, 28, 28, 0.4); border-radius: 0; font-family: "Hahmlet", serif; font-size: 9.5px; letter-spacing: 0.14em; color: var(--seal); }
+  .chat-sub { margin-top: 3px; font-size: 12px; color: var(--ink-3); }
+  .chat-sub strong { font-family: "Hahmlet", serif; font-size: 13px; color: var(--seal); }
+
+  .chat-shop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 14px; }
+  .chat-shop-label { font-size: 11.5px; letter-spacing: 0.08em; color: var(--ink-3); }
+  .shop-pill {
+    padding: 6px 10px;
+    border: 1px solid var(--line-2);
+    border-radius: 0;
     background: transparent;
-    border: 1px solid var(--border);
-    color: var(--gold-bright);
+    color: var(--ink-2);
     font-family: inherit;
-    font-size: 13.5px;
-    font-weight: 600;
+    font-size: 12px;
     cursor: pointer;
+  }
+  .shop-pill.hot { border-color: var(--seal); color: var(--seal); }
+  .shop-pill em { font-style: normal; font-size: 10.5px; color: var(--seal); }
+
+  #chat-log {
+    display: flex;
+    flex-direction: column;
+    max-height: 520px;
+    overflow-y: auto;
+    padding: 2px 0;
+    border-top: 1px solid var(--line-2);
+    border-bottom: 1px solid var(--line-2);
+    scroll-behavior: smooth;
+  }
+  #chat-log, .chat-report { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+  #chat-log::-webkit-scrollbar, .chat-report::-webkit-scrollbar { width: 5px; }
+  #chat-log::-webkit-scrollbar-thumb, .chat-report::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 0; }
+
+  .msg { display: block; padding: 15px 0; border-bottom: 1px dotted var(--line-2); }
+  .msg:last-child { border-bottom: 0; }
+  .msg-avatar { display: none; }
+  .bubble {
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: 15.5px;
+    line-height: 1.9;
+    word-break: keep-all;
+    color: var(--ink-2);
+  }
+  .bubble::before {
+    display: block;
+    margin-bottom: 6px;
+    font-family: "Song Myung", serif;
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    color: var(--seal);
+  }
+  .bubble.user { text-align: right; color: var(--ink); font-weight: 700; }
+  .bubble.user::before { content: "문 · 손님"; }
+  .bubble.assistant::before { content: "답 · 도사"; }
+  .bubble.assistant p { margin: 0 0 11px; }
+  .bubble.assistant p:last-child { margin-bottom: 0; }
+  .bubble.assistant strong { color: var(--ink); font-weight: 700; }
+  .bubble.assistant h3 {
+    margin: 16px 0 6px;
+    font-family: "Song Myung", serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .bubble.assistant h3:first-child { margin-top: 0; }
+  .bubble.assistant ul { margin: 0 0 11px; padding: 0; list-style: none; }
+  .bubble.assistant li { position: relative; padding-left: 12px; margin-bottom: 4px; }
+  .bubble.assistant li::before { content: "·"; position: absolute; left: 2px; color: var(--ink-3); }
+  .chat-report { max-height: 320px; overflow-y: auto; }
+
+  .typing { display: inline-flex; gap: 5px; padding: 5px 0; }
+  .typing i { width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); opacity: 0.35; animation: blob 1.2s infinite; }
+  .typing i:nth-child(2) { animation-delay: 0.15s; }
+  .typing i:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes blob { 0%, 80%, 100% { transform: translateY(0); opacity: 0.3; } 40% { transform: translateY(-3px); opacity: 1; } }
+
+  .sys-msg {
+    align-self: center;
+    margin: 4px 0;
+    padding: 9px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    text-align: center;
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+  }
+
+  .chat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 12px; }
+  .chip {
+    padding: 7px 10px;
+    border: 1px solid var(--line-2);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12.5px;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+  }
+  .chip:active { background: rgba(28, 25, 23, 0.05); }
+
+  .chat-input-row { display: flex; gap: 10px; align-items: flex-end; }
+  #chat-input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 2px;
+    border: 0;
+    border-bottom: 1px solid var(--ink);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: "Gowun Batang", serif;
+    font-size: 16px;
+    outline: none;
+  }
+  #chat-input:focus { border-bottom-color: var(--seal); }
+  #chat-send {
+    flex: 0 0 auto;
+    width: 64px;
+    height: 44px;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: var(--ink);
+    color: #F6F1E6;
+    font-family: "Song Myung", serif;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+  }
+  #chat-send:disabled { opacity: 0.4; cursor: default; }
+
+  .chat-limit {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-2);
+    border-radius: 0;
+    background: transparent;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink-2);
+  }
+  .chat-limit strong { font-family: "Song Myung", serif; font-weight: 400; font-size: 14px; color: var(--seal); }
+  .pack-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .pack-mini button {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 11px;
+    border: 1px solid var(--line-2);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .pack-mini button span { font-size: 11px; color: var(--ink-3); }
+  .pack-mini button.hot { border-color: var(--seal); color: var(--seal); }
+  .pack-mini button.hot span { color: var(--seal); }
+
+  .btn-ghost {
+    display: block;
+    width: 100%;
+    height: 46px;
+    margin-top: 28px;
+    border: 1px solid var(--line-2);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: "Song Myung", serif;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+
+  .foot {
+    max-width: 620px;
+    margin: 44px auto 0;
+    padding: 20px 22px 56px;
+    border-top: 1px solid var(--line-2);
+    font-size: 11.5px;
+    line-height: 1.9;
+    color: var(--ink-3);
+    word-break: keep-all;
+  }
+  .foot .foot-brand { font-family: "Song Myung", serif; font-size: 13px; letter-spacing: 0.1em; color: var(--ink-2); }
+
+  .hidden { display: none; }
+
+  @media (max-width: 380px) {
+    .form { grid-template-columns: 1fr; }
+    .tier-head { flex-direction: column; gap: 4px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="hero-bg" role="img" aria-label="은은한 창호지 빛이 드는 한옥 사랑방에서 찻잔을 두고 미소 짓는 청월당 할아버지 도사"></div>
-  <div class="hero-fade" aria-hidden="true"></div>
-  <div class="hero-inner">
-    <h1>사주 어려운 말, 이제 그만!<br>초등학생도 이해하는 <span class="hero-nw">단돈 500원 사주</span></h1>
-    <p class="hero-sub">도화살·용신 같은 어려운 사주 용어도 쉬운 일상어로 풀어서, 궁금한 것만 카톡처럼 바로 답해드려요.</p>
-    <div class="hero-chips">
-      <span>궁금한 것만 답변</span><span>전문용어 최소</span><span>단돈 500원 시작</span>
-    </div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="masthead">
+  <div class="brand">
+    <span class="seal" aria-hidden="true">淸月堂</span>
+    <span class="brand-text">
+      <strong>청월당</strong>
+      <span>四柱問答 · 五百원</span>
+    </span>
   </div>
+
+  <h1>남들 다 보는 뻔한 총운 말고,<br>지금 걸리는 거 <em>하나만</em> 물어보게.</h1>
+  <p class="lede">어려운 한자·용어 없이, 동네 할아버지가 풀어서 짚어주는 500원 사주 문답</p>
+
+  <figure class="portrait">
+    <img src="assets/hero-sumi.webp" width="880" height="1006" alt="한지에 먹으로 그린, 갓을 쓰고 너그럽게 웃는 청월당 노인">
+  </figure>
+  <p class="portrait-cap">청월당 주인 · 만세력 펴 놓고 사는 노인</p>
 </header>
 
-<main class="wrap">
-  <section class="section value-strip">
-    <p class="value-kicker">청월당 AI가 다른 점</p>
-    <div class="kw-grid">
-      <div class="kw-card">
-        <span class="kw-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 5.6A2.6 2.6 0 0 1 6.6 3h10.8A2.6 2.6 0 0 1 20 5.6v8.2a2.6 2.6 0 0 1-2.6 2.6H9.8L5.2 20.2v-3.8a1.2 1.2 0 0 1-1.2-1.2z"/>
-            <path d="M8 8h8M8 11.4h5"/>
-          </svg>
-        </span>
-        <div class="kw-body"><strong><em>핵심만</em> 답변</strong><span>복잡하고 불필요한 설명 없이, 당신이 궁금한 것만 바로 답해드려요</span></div>
-      </div>
-      <div class="kw-card">
-        <span class="kw-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 6.2C10.4 4.9 8.2 4.3 5.4 4.3c-.8 0-1.4.6-1.4 1.4v10.6c0 .8.6 1.4 1.4 1.4 2.8 0 5 .6 6.6 2 1.6-1.4 3.8-2 6.6-2 .8 0 1.4-.6 1.4-1.4V5.7c0-.8-.6-1.4-1.4-1.4-2.8 0-5 .6-6.6 1.9z"/>
-            <path d="M12 6.2v12.6"/>
-          </svg>
-        </span>
-        <div class="kw-body"><strong>전문용어 <em>최소</em></strong><span>어려운 한자·사주 용어 없이 초등학생도 이해하는 쉬운 말로 풀어요</span></div>
-      </div>
-      <div class="kw-card">
-        <span class="kw-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="8.2"/>
-            <text x="12" y="15.3" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Gowun Dodum, sans-serif" fill="currentColor" stroke="none">₩</text>
-          </svg>
-        </span>
-        <div class="kw-body"><strong><em>단돈 500원</em></strong><span>부담 없이 500원으로 시작하고, 더 궁금할 때만 가볍게 물어보세요</span></div>
-      </div>
-    </div>
+<main class="sheet">
 
-    <div class="cmp-card">
-      <p class="cmp-title">한눈에 보는 비교</p>
-      <div class="cmp-grid">
-        <div class="cmp-label old">기존 사주</div>
-        <div class="cmp-label new">청월당 AI</div>
-        <div class="cmp-cell old"><span class="mark">✕</span>한자·용어 빽빽</div>
-        <div class="cmp-cell new"><span class="mark">✓</span>쉬운 일상어 100%</div>
-        <div class="cmp-cell old"><span class="mark">✕</span>1번 읽고 끝</div>
-        <div class="cmp-cell new"><span class="mark">✓</span>꼬리물기 대화</div>
-        <div class="cmp-cell old"><span class="mark">✕</span>내 고민 답 없음</div>
-        <div class="cmp-cell new"><span class="mark">✓</span>내 고민 바로 질문</div>
-      </div>
+  <section class="sec">
+    <div class="rule"></div>
+    <div class="sec-head">
+      <span class="sec-seal" aria-hidden="true">話</span>
+      <h2>왜 이런 집을 열었나 하면</h2>
     </div>
-
-    <div class="pv-wrap">
-      <p class="pv-title">💬 이렇게 쉽게 답해드려요</p>
-      <div class="pv-chat">
-        <div class="pv-head">
-          <img src="dosa-face.webp" alt="">
-          <div>
-            <strong>청월당 할아버지 도사</strong>
-            <span>손주에게 말하듯, 카톡처럼 편하게</span>
-          </div>
-        </div>
-        <div class="pv-body">
-          <div class="pv-row me">
-            <div class="pv-bubble me">내년에 이직해도 될까요?</div>
-          </div>
-          <div class="pv-row">
-            <img class="pv-av" src="dosa-face.webp" alt="청월당 할아버지 도사">
-            <div class="pv-bubble dosa">허허, 내년엔 지금 자리 지키는 게 훨씬 든든해요. 급하게 움직이기보다 봄까지는 내 실력부터 차근차근 쌓아보세요.</div>
-          </div>
-        </div>
-        <p class="pv-note">※ 실제 이용 시 내 생년월일시에 맞춰 이렇게 쉽게 답해드려요</p>
-      </div>
-    </div>
-
-    <div class="why-card">
-      <p class="why-title">💬 왜 청월당을 만들었을까요?</p>
-      <p class="why-body">비싼 돈 내고 사주를 봤는데, 어려운 한자와 겁주는 말만 가득해서 정작 궁금한 답은 못 찾으신 적 있으시죠? 그래서 손주에게 이야기 들려주듯, 어려운 말은 다 걷어내고 <strong>궁금한 것만 카톡처럼 물어보면 하나씩 다정하게 풀어드리는 사주</strong>를 만들고 싶었습니다. 단돈 500원으로 부담 없이 시작해 보세요.</p>
-    </div>
+    <p class="prose">비싼 복채 내고 사주 한 장 받아 들고 나오면, 정작 궁금했던 건 안 나와 있고 겁주는 말만 빼곡하더란 말이지. 한자는 읽어도 무슨 소린지 모르겠고, 물어보고 싶어도 물어볼 데가 없고.</p>
+    <p class="prose">그래서 여기선 <strong>딱 하나만 묻게</strong>. 요즘 걸리는 일, 마음에 남는 사람, 미뤄 둔 결정. 그거 하나를 사주 원국에 대고 풀어서, 손주한테 말하듯 짚어주네. 어려운 말은 안 쓰네. 안 좋은 말만 잔뜩 늘어놓고 겁주지도 않네.</p>
   </section>
 
-  <section class="section section-gold">
+  <section class="sec">
+    <div class="rule"></div>
     <div class="sec-head">
-      <h2 class="sec-title">1. 내 사주 알려주기</h2>
-      <span class="sec-sub">할아버지 도사님이 무료로 봐드려요</span>
+      <span class="sec-seal" aria-hidden="true">問</span>
+      <h2>이런 식으로 답하네</h2>
     </div>
-    <div class="form-grid">
+
+    <div class="qa-sheet">
+      <div class="qa-row q">
+        <span class="qa-label" aria-hidden="true">문</span>
+        <p>내년에 이직해도 될까요?</p>
+      </div>
+      <div class="qa-row a">
+        <span class="qa-label" aria-hidden="true">답</span>
+        <p>허허, 내년엔 지금 자리 지키는 게 훨씬 든든하네. 급하게 옮기면 새 자리 적응하느라 네 기운을 다 써 버리게. 봄까진 실력이나 한 자루 더 챙겨 두고, 가을에 다시 물어보게. 그때는 얘기가 달라질 걸세.</p>
+      </div>
+    </div>
+    <p class="fine">※ 실제로는 적어 준 생년월일시에 맞춰, 그 사람 사주 원국을 놓고 답하네.</p>
+  </section>
+
+  <section class="sec">
+    <div class="rule"></div>
+    <div class="sec-head">
+      <span class="sec-seal" aria-hidden="true">記</span>
+      <h2>사주를 적어 주게</h2>
+      <span class="sec-sub">이름과 생년월일시만 있으면 되네. 원국은 여기서 공짜로 펼쳐 보여주지.</span>
+    </div>
+
+    <div class="form">
       <div class="field">
         <label for="inp-name">이름 또는 별명</label>
-        <input id="inp-name" type="text" placeholder="예: 민지">
+        <input id="inp-name" type="text" placeholder="예: 민지" autocomplete="nickname">
       </div>
       <div class="field">
-        <label>성별</label>
-        <div class="seg">
+        <label id="gender-label">성별</label>
+        <div class="seg" role="group" aria-labelledby="gender-label">
           <button type="button" id="btn-m" class="active">남성</button>
           <button type="button" id="btn-f">여성</button>
         </div>
@@ -979,17 +860,20 @@
         <label for="inp-time">태어난 시간</label>
         <input id="inp-time" type="time" value="14:30">
       </div>
+      <div class="checks">
+        <label><input type="checkbox" id="chk-unknown-time"> 태어난 시간 모름</label>
+        <label><input type="checkbox" id="chk-solar-corr" checked> 한국 진태양시(-30분) 보정</label>
+      </div>
     </div>
-    <div class="check-row">
-      <label><input type="checkbox" id="chk-unknown-time"> 태어난 시간 모름</label>
-      <label><input type="checkbox" id="chk-solar-corr" checked> 한국 진태양시(-30분) 보정</label>
-    </div>
-    <button type="button" class="btn-primary" id="btn-calc">내 사주 무료로 보기</button>
+
+    <button type="button" class="btn-primary" id="btn-calc">사주 펼쳐 보기</button>
   </section>
 
-  <section class="section hidden" id="sec-chart">
+  <section class="sec hidden" id="sec-chart">
+    <div class="rule"></div>
     <div class="sec-head">
-      <h2 class="sec-title" id="chart-title">2. 사주 원국</h2>
+      <span class="sec-seal" aria-hidden="true">卦</span>
+      <h2 id="chart-title">적어 준 사주 원국</h2>
       <span class="sec-sub" id="chart-meta"></span>
     </div>
     <div class="pillars" id="pillars-grid"></div>
@@ -997,140 +881,151 @@
     <div class="summary-box" id="free-summary"></div>
   </section>
 
-  <section class="section section-gold hidden" id="sec-pricing">
+  <section class="sec hidden" id="sec-pricing">
+    <div class="rule"></div>
     <div class="sec-head">
-      <h2 class="sec-title">3. 사주 맛보기 + 질문 충전</h2>
-      <span class="sec-sub">기본 단돈 500원 · 질문은 필요한 만큼</span>
-    </div>
-    <div class="tier-grid">
-      <div class="tier selected locked" id="tier-base">
-        <span class="tier-badge lite">기본 · 필수</span>
-        <div class="tier-name">기본 사주 요약</div>
-        <div class="tier-price">500원 <span>3,000원</span></div>
-        <div class="tier-per">맛보기 질문 1회 포함</div>
-        <ul>
-          <li>내 만세력 원국 + 2027 정미년 핵심 총운</li>
-          <li>할아버지 도사님께 <strong>맛보기 질문 1회</strong></li>
-          <li>대화가 좋으면 아래 충전 팩으로 이어서</li>
-        </ul>
-      </div>
+      <span class="sec-seal" aria-hidden="true">酬</span>
+      <h2>복채는 이렇게 받네</h2>
+      <span class="sec-sub">한 번에 500원, 더 물어볼 게 있으면 그때만 보태면 되네.</span>
     </div>
 
-    <div class="pack-grid">
-      <div class="tier" id="pack-5">
-        <span class="tier-badge lite">질문 충전</span>
-        <div class="tier-name">5회 팩</div>
-        <div class="tier-price">1,500원</div>
-        <div class="tier-per">회당 300원</div>
+    <div class="ledger">
+      <div class="tier selected locked" id="tier-base">
+        <span class="tier-badge">기본</span>
+        <div class="tier-head">
+          <div class="tier-name">기본 문답</div>
+          <div class="tier-price">복채 500원</div>
+        </div>
+        <div class="tier-per">맛보기 문답 1회 포함</div>
         <ul>
-          <li>대화형 질문 5회 추가</li>
-          <li>기본 1회와 합쳐 총 6회</li>
+          <li>만세력으로 세운 내 사주 원국 한 장</li>
+          <li>2027 정미년에 걸리는 것 하나 짚어 주기</li>
+          <li>도사에게 <strong>맛보기 문답 1회</strong></li>
         </ul>
       </div>
-      <div class="tier hot" id="pack-10">
-        <span class="hot-badge">🔥 파격할인 · 50% OFF</span>
-        <div class="tier-name">10회 팩<span class="tier-note">가장 인기</span></div>
-        <div class="tier-price">2,500원 <span>5,000원</span></div>
-        <div class="tier-per">회당 250원 · <em>정가 대비 50% 할인</em></div>
-        <ul>
-          <li>대화형 질문 10회 추가 (총 11회)</li>
-          <li>2027 <strong>금박 운명 카드</strong> 포함</li>
-        </ul>
-        <div class="pack-thumb">
-          <img src="card-art.webp" alt="2027 운명 카드">
-          <span>운명 카드까지 함께 받는 팩</span>
+
+      <div class="tier" id="pack-5">
+        <span class="tier-badge">문답 더</span>
+        <div class="tier-head">
+          <div class="tier-name">문답 5회</div>
+          <div class="tier-price">복채 1,500원</div>
         </div>
+        <div class="tier-per">회당 300원 · 기본 문답과 합쳐 여섯 번</div>
+        <ul>
+          <li>처음 물은 것에 이어서 꼬리를 무는 문답</li>
+        </ul>
+      </div>
+
+      <div class="tier" id="pack-10">
+        <span class="hot-badge">반값</span>
+        <div class="tier-head">
+          <div class="tier-name">문답 10회<span class="tier-note">가장 많이들 하네</span></div>
+          <div class="tier-price">복채 2,500원</div>
+        </div>
+        <div class="tier-per">회당 250원 · <em>반값으로 받네</em></div>
+        <ul>
+          <li>대화형 문답 열 번 더 (모두 열한 번)</li>
+          <li>2027 정미년 <strong>운명 카드</strong> 한 장 곁들여</li>
+        </ul>
       </div>
     </div>
 
     <div class="total-line">
       <div>
-        <span class="tl-label">결제 예정 금액</span>
-        <span class="tl-detail" id="total-detail">기본 요약 + 맛보기 질문 1회</span>
+        <span class="tl-label">받을 복채</span>
+        <span class="tl-detail" id="total-detail">기본 문답 + 맛보기 문답 1회</span>
       </div>
       <strong id="total-amount">500원</strong>
     </div>
 
-    <p class="pack-note">사주는 한 번에 끝나는 리포트가 아니라, 궁금할 때마다 물어보는 대화입니다. 단돈 500원으로 시작하고 질문이 더 필요할 때만 충전하세요.</p>
-
-    <div class="card-preview">
-      <img src="card-art.webp" alt="나만의 운명 카드 미리보기">
-      <div class="card-preview-cap">✦ 10회 팩과 함께 나만의 2027 운명 카드를 받아보세요</div>
-    </div>
+    <p class="pack-note">사주는 한 장 받고 끝나는 게 아니라, 궁금할 때마다 물어보는 이야기일세. 500원으로 문을 열고, 더 묻고 싶을 때만 복채를 보태게.</p>
 
     <div class="consent-box">
       <label class="consent-check">
         <input type="checkbox" id="chk-consent">
-        <span>[필수] AI 사주 분석·이용에 동의합니다</span>
+        <span>[필수] AI 사주 풀이·문답 이용에 동의합니다</span>
       </label>
       <button type="button" class="consent-toggle" id="btn-consent-detail" aria-expanded="false" aria-controls="consent-text">내용 보기</button>
       <div class="consent-text hidden" id="consent-text">
         <p><strong>이용 항목</strong> 이름 또는 별명, 성별, 생년월일과 태어난 시간, 계산된 사주 원국, 대화창에 입력한 질문</p>
-        <p><strong>이용 목적</strong> 2027 정미년 AI 사주 리포트 생성과 대화형 질문 답변, 화면 표시. 연락처(이메일·카톡)는 받지 않습니다.</p>
+        <p><strong>이용 목적</strong> 2027 정미년 리포트 생성과 문답 답변, 화면 표시. 연락처(이메일·카톡)는 받지 않습니다.</p>
         <p><strong>처리 방식</strong> 입력값은 리포트·답변 생성 요청에만 쓰여 Google Apps Script를 거쳐 Google Gemini API로 전송되며, 청월당 서버에는 저장하지 않습니다.</p>
         <p><strong>보유 기간</strong> 별도 저장하지 않습니다. 페이지를 닫으면 입력값은 남지 않습니다.</p>
         <p>동의를 거부하실 수 있으나, 이 경우 AI 리포트 생성이 어렵습니다.</p>
       </div>
-      <div class="consent-warn hidden" id="consent-warn">AI 리포트를 보시려면 동의에 체크해 주세요.</div>
+      <div class="consent-warn hidden" id="consent-warn">이야기를 들으시려면 동의에 체크해 주게.</div>
     </div>
 
-    <button type="button" class="btn-primary" id="btn-report">내 2027 사주 보러 가기</button>
+    <button type="button" class="btn-primary" id="btn-report">정미년 이야기 받아 보기</button>
 
     <div class="loading-box hidden" id="loading-box">
       <div class="spinner"></div>
-      <div class="loading-title">할아버지 도사님이 사주 원국이랑 2027년 흐름을 살펴보고 있어요...</div>
-      <div class="loading-sub">청월당 AI 명리 엔진이 리포트를 쓰고 있어요 · 보통 5~20초 (<span id="loading-elapsed">0</span>초)</div>
+      <div class="loading-title">도사가 만세력 펼쳐 놓고 보고 있네…</div>
+      <div class="loading-sub">원국에다 정미년 흐름을 얹어 이야기를 짓는 중일세 · 보통 5~20초 (<span id="loading-elapsed">0</span>초)</div>
     </div>
 
     <div class="err-box hidden" id="err-box">
-      <strong>리포트를 불러오지 못했습니다</strong>
-      <span id="err-msg">잠시 후 다시 시도해 주세요.</span>
+      <strong>이야기를 받아 오지 못했네</strong>
+      <span id="err-msg">잠시 뒤 다시 한 번 눌러 보게.</span>
     </div>
   </section>
 
-  <section class="section section-gold hidden" id="sec-report">
+  <section class="sec hidden" id="sec-report">
+    <div class="rule"></div>
     <div class="sec-head">
-      <h2 class="sec-title" id="report-title">4. 2027 정미년 리포트</h2>
+      <span class="sec-seal" aria-hidden="true">年</span>
+      <h2 id="report-title">2027 정미년 이야기</h2>
       <span class="sec-sub" id="report-meta"></span>
     </div>
+
     <div class="card-inline hidden" id="card-inline">
-      <img src="card-art.webp" alt="나만의 2027 운명 카드">
-      <div class="cap">✦ <span id="card-cap">정밀 풀패키지 전용 · 2027 운명 카드</span></div>
+      <div class="card-face">
+        <span class="card-top">2027 丁未 · 運命</span>
+        <strong id="card-cap">이름</strong>
+        <span class="card-seal" aria-hidden="true">淸</span>
+      </div>
     </div>
+
     <div class="report-body" id="report-body"></div>
-    <p class="report-note">본 리포트와 대화는 만세력 원국과 AI 명리 해석으로 생성된 참고용 콘텐츠입니다. 의료·법률·투자 판단의 근거로 쓰지 마세요.</p>
+    <p class="report-note">이 이야기와 문답은 만세력 원국과 AI 해석으로 지은 참고용 글일세. 의료·법률·투자 판단의 근거로는 쓰지 말게.</p>
 
     <div class="chat-panel" id="sec-chat">
       <div class="chat-head">
-        <div class="chat-avatar"><img src="dosa-face.webp" alt="청월당 할아버지 도사님"></div>
+        <div class="chat-avatar"><img src="dosa-face.webp" alt="청월당 도사"></div>
         <div>
-          <div class="chat-who">청월당 할아버지 도사님과 대화 중 <span class="chat-live">실시간</span></div>
-          <div class="chat-sub"><span id="chat-tier-label">500원 기본</span> · 남은 질문 <strong id="chat-left">1</strong>/<span id="chat-total">1</span>회</div>
+          <div class="chat-who">청월당 도사 <span class="chat-live">문답 중</span></div>
+          <div class="chat-sub"><span id="chat-tier-label">복채 500원</span> · 남은 문답 <strong id="chat-left">1</strong>/<span id="chat-total">1</span>회</div>
         </div>
       </div>
       <div class="chat-shop">
-        <span class="chat-shop-label">질문 충전</span>
+        <span class="chat-shop-label">문답 더 보태기</span>
         <button type="button" class="shop-pill" data-pack="5">5회 · 1,500원</button>
-        <button type="button" class="shop-pill hot" data-pack="10">10회 · 2,500원 <em>🔥 50% OFF</em></button>
+        <button type="button" class="shop-pill hot" data-pack="10">10회 · 2,500원 <em>반값</em></button>
       </div>
       <div class="chat-log" id="chat-log" aria-live="polite"></div>
       <div class="chat-chips" id="chat-chips"></div>
       <div class="chat-input-row">
-        <input id="chat-input" type="text" maxlength="300" placeholder="할아버지 도사님께 물어보기 (예: 3월에 이사해도 될까요?)" autocomplete="off">
+        <input id="chat-input" type="text" maxlength="300" placeholder="도사에게 물어보게 (예: 3월에 이사해도 될까요?)" autocomplete="off">
         <button type="button" id="chat-send">보내기</button>
       </div>
       <div class="chat-limit hidden" id="chat-limit">
-        <strong>질문을 모두 쓰셨어요.</strong> 충전 팩을 고르면 대화를 이어갈 수 있어요.
+        <strong>문답을 다 썼네.</strong> 복채를 보태면 이야기를 이어갈 수 있네.
         <div class="pack-mini">
-          <button type="button" data-pack="5">5회 팩 · 1,500원<span>회당 300원</span></button>
-          <button type="button" class="hot" data-pack="10">10회 팩 · 2,500원<span>🔥 회당 250원 · 50% OFF</span></button>
+          <button type="button" data-pack="5">문답 5회 · 1,500원<span>회당 300원</span></button>
+          <button type="button" class="hot" data-pack="10">문답 10회 · 2,500원<span>회당 250원 · 반값</span></button>
         </div>
       </div>
     </div>
 
-    <button type="button" class="btn-ghost" id="btn-again">조건 바꿔 다시 보기</button>
+    <button type="button" class="btn-ghost" id="btn-again">사주 고쳐서 다시 보기</button>
   </section>
 </main>
+
+<footer class="foot">
+  <span class="foot-brand">청월당 · 四柱問答</span><br>
+  적어 준 사주는 이 자리에서 이야기를 짓는 데만 쓰고, 페이지를 닫으면 남기지 않네.<br>
+  본 콘텐츠는 참고용이며, 의료·법률·투자 판단의 근거로 쓰지 말게.
+</footer>
 
 <script>
 // 청월당 AI 사주 · 실시간 리포트 API (Google Apps Script 웹 앱)
@@ -1200,7 +1095,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
   let gender = "M", pack = null, lastChart = null, lastElements = "", lastMeta = null;
   const $ = id => document.getElementById(id);
 
-  // 단돈 500원 기본 + 충전 팩 구조
+  // 복채 500원 기본 + 문답 충전
   const BASE_PRICE = 500;
   const BASE_QUESTIONS = 1;
   const PACKS = {
@@ -1220,8 +1115,8 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     const total = BASE_PRICE + (pack ? PACKS[pack].price : 0);
     $("total-amount").textContent = money(total);
     $("total-detail").textContent = pack
-      ? "기본 500원 + " + pack + "회 팩 " + money(PACKS[pack].price)
-      : "기본 요약 + 맛보기 질문 1회";
+      ? "기본 문답 500원 + 문답 " + pack + "회 " + money(PACKS[pack].price)
+      : "기본 문답 + 맛보기 문답 1회";
   }
 
   function selectPack(n) {
@@ -1244,10 +1139,10 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
       + (res.hour ? `·${STEMS[res.hour.s]}${BRANCHES[res.hour.b]}` : "");
     lastMeta = { name, gender: gender === "M" ? "남성" : "여성", date, time: unk ? "시간 모름" : time };
 
-    $("chart-title").textContent = `2. ${name} 님의 사주 원국`;
-    $("chart-meta").textContent = `${date} ${unk ? "시간 미상" : time}`;
+    $("chart-title").textContent = `${name} 님의 사주 원국`;
+    $("chart-meta").textContent = `${date} ${unk ? "시간 미상" : time} · ${gender === "M" ? "남성" : "여성"}`;
 
-    const cols = [{k:"시주",d:res.hour},{k:"일주(나)",d:res.day,day:true},{k:"월주",d:res.month},{k:"년주",d:res.year}];
+    const cols = [{k:"년주",d:res.year},{k:"월주",d:res.month},{k:"일주(나)",d:res.day,day:true},{k:"시주",d:res.hour}];
     $("pillars-grid").innerHTML = cols.map(c => {
       if (!c.d) return `<div class="pillar"><div class="p-label">${c.k}</div><div class="p-ten">-</div><div class="char-box"><span class="char-hanja">?</span><span class="char-kor">미상</span></div><div class="char-box"><span class="char-hanja">?</span><span class="char-kor">미상</span></div><div class="p-branch-ten">-</div></div>`;
       const sEl = STEM_EL[c.d.s], bEl = BRANCH_EL[c.d.b];
@@ -1271,7 +1166,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
 
     lastElements = ["목","화","토","금","수"].map(el => `${el}${counts[el]}`).join(" ");
     const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
-    $("free-summary").innerHTML = `<strong>${STEMS[res.day.s]}(${STEM_EL[res.day.s]}) 일간</strong> · 최강 기운 <strong>${sorted[0][0]}</strong> / 보완 기운 <strong>${sorted[sorted.length-1][0]}</strong><br>${TRAITS[res.day.s]}`;
+    $("free-summary").innerHTML = `<strong>${STEMS[res.day.s]}(${STEM_EL[res.day.s]}) 일간</strong> · 기운이 센 쪽 <strong>${sorted[0][0]}</strong> / 모자란 쪽 <strong>${sorted[sorted.length-1][0]}</strong><br>${TRAITS[res.day.s]}`;
 
     $("sec-chart").classList.remove("hidden");
     $("sec-pricing").classList.remove("hidden");
@@ -1308,7 +1203,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
   function setLoading(on) {
     $("loading-box").classList.toggle("hidden", !on);
     $("btn-report").disabled = on;
-    $("btn-report").textContent = on ? "사주 보는 중..." : "내 2027 사주 보러 가기";
+    $("btn-report").textContent = on ? "이야기 짓는 중..." : "정미년 이야기 받아 보기";
     if (on) {
       $("loading-elapsed").textContent = "0";
       let sec = 0;
@@ -1322,7 +1217,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
   function showError(detail) {
     $("err-msg").textContent = DEBUG && detail
       ? detail
-      : "잠시 후 다시 시도해 주세요. 계속 안 되면 새로고침 후 한 번만 더 눌러주세요.";
+      : "잠시 뒤 다시 한 번 눌러 보게. 계속 안 되면 새로고침하고 한 번만 더.";
     $("err-box").classList.remove("hidden");
     if (DEBUG && detail) console.error("[청월당]", detail);
   }
@@ -1333,9 +1228,9 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
   }
 
   function renderReport(html, payload) {
-    $("report-title").textContent = "4. " + payload.name + " 님의 2027 정미년 리포트";
-    $("report-meta").textContent = (pack ? "500원 기본 + " + pack + "회 충전" : "500원 기본 요약") + " · " + payload.chart;
-    $("card-cap").textContent = payload.name + " 님의 2027 운명 카드";
+    $("report-title").textContent = payload.name + " 님의 정미년 이야기";
+    $("report-meta").textContent = (pack ? "복채 500원 + 문답 " + pack + "회" : "복채 500원 · 맛보기 문답 1회") + " · " + payload.chart;
+    $("card-cap").textContent = payload.name;
     $("card-inline").classList.toggle("hidden", pack !== 10);
     $("report-body").innerHTML = sanitizeHtml(html);
     $("sec-report").classList.remove("hidden");
@@ -1383,7 +1278,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
       catch (e) { throw new Error("서버 응답을 읽지 못했습니다 (HTTP " + res.status + ") " + raw.slice(0, 160)); }
       if (!data || data.ok !== true || !data.html) throw new Error((data && data.error) || "리포트 내용이 비어 있습니다.");
       if (!looksComplete(data.html)) {
-        $("err-msg").textContent = "AI가 답변을 문장 중간에서 끊었어요. 아래 버튼을 한 번 더 눌러 주세요.";
+        $("err-msg").textContent = "이야기가 문장 중간에서 끊겼네. 아래 버튼을 한 번 더 눌러 보게.";
         $("err-box").classList.remove("hidden");
         return;
       }
@@ -1400,7 +1295,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     $("sec-pricing").scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  /* ── 대화형 사주 Q&A (청월당 도사) ───────────────────────────── */
+  /* ── 대화형 사주 문답 (청월당 도사) ───────────────────────────── */
   const CHIPS = [
     "2027년에 이직이나 사업 시작해도 될까요?",
     "연애운·결혼운은 언제쯤 가장 강하게 들어오나요?",
@@ -1477,7 +1372,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     const spent = chatLeft <= 0;
     $("chat-left").textContent = String(Math.max(chatLeft, 0));
     $("chat-total").textContent = String(chatTotal);
-    $("chat-tier-label").textContent = pack ? "500원 + " + pack + "회 팩" : "500원 기본";
+    $("chat-tier-label").textContent = pack ? "복채 500원 + 문답 " + pack + "회" : "복채 500원";
     $("chat-input").disabled = spent;
     $("chat-send").disabled = spent || chatBusy;
     $("chat-limit").classList.toggle("hidden", !spent);
@@ -1485,7 +1380,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
 
   function updateReportMeta() {
     if (!chatCtx) return;
-    $("report-meta").textContent = (pack ? "500원 기본 + " + pack + "회 충전" : "500원 기본 요약") + " · " + chatCtx.chart;
+    $("report-meta").textContent = (pack ? "복채 500원 + 문답 " + pack + "회" : "복채 500원 · 맛보기 문답 1회") + " · " + chatCtx.chart;
   }
 
   function renderChips() {
@@ -1509,11 +1404,11 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     chatHistory = [];
     $("chat-log").innerHTML = "";
     $("chat-input").value = "";
-    const hello = "허허, 어서 오세요, " + payload.name + " 님. 청월당 할아버지 도사예요. " + payload.chart + " 원국이랑 2027 정미년 이야기는 위에서 보셨죠? 여기서부터는 손주에게 이야기 들려주듯, 어려운 한자나 겁주는 말 없이 궁금한 걸 하나씩 다정하게 풀어드릴게요."
+    const hello = "허허, 어서 오게, " + payload.name + " 님. 청월당 노인일세. " + payload.chart + " 원국은 위에서 봤지? 여기선 한자나 겁주는 말 없이, 궁금한 걸 하나씩 풀어 줄 테니 편하게 물어보게."
       + (pack
-        ? " 충전하신 " + pack + "회 팩까지 해서 질문 " + chatLeft + "회가 준비돼 있네요."
-        : " 맛보기 질문 1회가 준비돼 있어요. 더 궁금하시면 위 충전 팩으로 늘리시면 됩니다.")
-      + " 사주에 안 나오는 고민도 괜찮으니, 편하게 이야기해 주세요."; 
+        ? " 문답 " + pack + "회를 보탰으니 모두 " + chatLeft + "번 물어볼 수 있네."
+        : " 맛보기로 한 번 물어볼 수 있네. 더 궁금하면 위에서 복채를 보태면 되고.")
+      + " 사주에 안 나오는 고민도 괜찮으니 말해 보게.";
     addMsg("assistant", replyToHtml(hello));
     renderChips();
     updateChatMeta();
@@ -1529,7 +1424,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     updateReportMeta();
     $("card-inline").classList.toggle("hidden", pack !== 10);
     if (chatCtx) {
-      addSystem("🔥 " + n + "회 팩 적용 · 질문 " + chatLeft + "회 남음 (회당 " + money(info.per) + ")");
+      addSystem("문답 " + n + "회를 보탰네 · 남은 문답 " + chatLeft + "회 (회당 " + money(info.per) + ")");
     }
     updateChatMeta();
   }
@@ -1574,7 +1469,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
       catch (e) { throw new Error("서버 응답을 읽지 못했습니다 (HTTP " + res.status + ")"); }
       if (!data || data.ok !== true) throw new Error((data && data.error) || "답변을 받지 못했습니다.");
 
-      // v2는 reply, v1은 html을 돌려줍니다 → 둘 다 말풍선으로 안전하게 표시
+      // v2는 reply, v1은 html을 돌려줍니다 → 둘 다 문답 줄로 안전하게 표시
       let html = "", plain = "";
       if (data.reply) {
         plain = String(data.reply).replace(/```html|```/g, "").trim();
@@ -1593,7 +1488,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     } catch (err) {
       typing.remove();
       if (chatHistory.length && chatHistory[chatHistory.length - 1].role === "user") chatHistory.pop();
-      addMsg("assistant", replyToHtml("잠시 답변이 끊겼어요. 같은 질문을 한 번만 다시 보내주세요. 질문 횟수는 그대로 남아 있습니다."));
+      addMsg("assistant", replyToHtml("잠시 말이 끊겼네. 같은 걸 한 번만 다시 물어보게. 문답 횟수는 그대로 남아 있네."));
       if (DEBUG) console.error("[청월당 chat]", err);
     } finally {
       chatBusy = false;
