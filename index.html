@@ -80,13 +80,14 @@
     background: var(--seal);
     color: #F8F2E7;
     font-family: "Hahmlet", serif;
-    font-size: 15px;
-    line-height: 1.02;
-    letter-spacing: -0.05em;
+    font-size: 14px;
+    line-height: 1.06;
+    letter-spacing: 0;
     display: grid;
     place-items: center;
     text-align: center;
-    padding: 4px 0;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
     transform: rotate(-1.8deg);
     box-shadow: inset 0 0 0 2px rgba(248, 242, 231, 0.22);
   }
@@ -109,10 +110,11 @@
 
   h1 {
     margin: 26px 0 0;
-    font-size: clamp(27px, 7.2vw, 35px);
-    line-height: 1.55;
+    font-size: clamp(23px, 6.2vw, 32px);
+    line-height: 1.62;
     letter-spacing: -0.005em;
     word-break: keep-all;
+    text-wrap: balance;
   }
   h1 em { font-style: normal; color: var(--seal); }
 
@@ -394,7 +396,7 @@
   }
   .ledger .tier:last-child { border-bottom: 1px solid var(--line-2); }
   .tier.locked { cursor: default; }
-  .tier.selected { background: rgba(185, 28, 28, 0.035); }
+  .tier.selected { background: transparent; }
   .tier.selected::after {
     content: "定";
     position: absolute;
@@ -429,7 +431,7 @@
   }
   .hot-badge { background: var(--seal); border-color: var(--seal); color: #F8F2E7; }
   .tier-name { font-family: "Song Myung", serif; font-size: 19px; color: var(--ink); line-height: 1.4; }
-  .tier-note { font-family: "Hahmlet", serif; font-size: 11px; letter-spacing: 0.1em; color: var(--seal); margin-left: 6px; }
+  .tier-note { font-family: "Hahmlet", serif; font-size: 11px; letter-spacing: 0.1em; color: var(--seal); margin-left: 10px; }
   .tier-price { font-family: "Song Myung", serif; font-size: 19px; color: var(--seal); white-space: nowrap; }
   .tier-per { margin-top: 3px; font-size: 12.5px; color: var(--ink-3); }
   .tier-per em { font-style: normal; color: var(--seal); }
@@ -619,6 +621,7 @@
   .bubble::before {
     display: block;
     margin-bottom: 6px;
+    font-weight: 400;
     font-family: "Song Myung", serif;
     font-size: 10.5px;
     letter-spacing: 0.18em;
@@ -791,7 +794,7 @@
     </span>
   </div>
 
-  <h1>남들 다 보는 뻔한 총운 말고,<br>지금 걸리는 거 <em>하나만</em> 물어보게.</h1>
+  <h1>남들 다 보는 뻔한 총운 말고, 지금 걸리는 거 <em>하나만</em> 물어보게.</h1>
   <p class="lede">어려운 한자·용어 없이, 동네 할아버지가 풀어서 짚어주는 500원 사주 문답</p>
 
   <figure class="portrait">
@@ -1005,7 +1008,7 @@
       <div class="chat-log" id="chat-log" aria-live="polite"></div>
       <div class="chat-chips" id="chat-chips"></div>
       <div class="chat-input-row">
-        <input id="chat-input" type="text" maxlength="300" placeholder="도사에게 물어보게 (예: 3월에 이사해도 될까요?)" autocomplete="off">
+        <input id="chat-input" type="text" maxlength="300" placeholder="도사에게 물어보게" autocomplete="off">
         <button type="button" id="chat-send">보내기</button>
       </div>
       <div class="chat-limit hidden" id="chat-limit">
@@ -1110,6 +1113,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
   function money(n) { return n.toLocaleString("ko-KR") + "원"; }
 
   function renderPackState() {
+    $("tier-base").classList.toggle("selected", !pack);
     $("pack-5").classList.toggle("selected", pack === 5);
     $("pack-10").classList.toggle("selected", pack === 10);
     const total = BASE_PRICE + (pack ? PACKS[pack].price : 0);
@@ -1129,7 +1133,9 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
   renderPackState();
 
   $("btn-calc").onclick = () => {
-    const name = ($("inp-name").value || "회원").trim();
+    const typed = ($("inp-name").value || "").trim();
+    const name = typed || "손님";
+    const label = typed ? typed + " 님" : "손님";
     const date = $("inp-date").value || "1996-05-15";
     const time = $("inp-time").value || "14:30";
     const unk = $("chk-unknown-time").checked;
@@ -1137,9 +1143,9 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     const res = computeSaju(date, time, unk, sol);
     lastChart = `${STEMS[res.year.s]}${BRANCHES[res.year.b]}·${STEMS[res.month.s]}${BRANCHES[res.month.b]}·${STEMS[res.day.s]}${BRANCHES[res.day.b]}`
       + (res.hour ? `·${STEMS[res.hour.s]}${BRANCHES[res.hour.b]}` : "");
-    lastMeta = { name, gender: gender === "M" ? "남성" : "여성", date, time: unk ? "시간 모름" : time };
+    lastMeta = { name, label, gender: gender === "M" ? "남성" : "여성", date, time: unk ? "시간 모름" : time };
 
-    $("chart-title").textContent = `${name} 님의 사주 원국`;
+    $("chart-title").textContent = `${label}의 사주 원국`;
     $("chart-meta").textContent = `${date} ${unk ? "시간 미상" : time} · ${gender === "M" ? "남성" : "여성"}`;
 
     const cols = [{k:"년주",d:res.year},{k:"월주",d:res.month},{k:"일주(나)",d:res.day,day:true},{k:"시주",d:res.hour}];
@@ -1228,11 +1234,26 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
   }
 
   function renderReport(html, payload) {
-    $("report-title").textContent = payload.name + " 님의 정미년 이야기";
+    $("report-title").textContent = payload.label + "의 정미년 이야기";
     $("report-meta").textContent = (pack ? "복채 500원 + 문답 " + pack + "회" : "복채 500원 · 맛보기 문답 1회") + " · " + payload.chart;
     $("card-cap").textContent = payload.name;
     $("card-inline").classList.toggle("hidden", pack !== 10);
-    $("report-body").innerHTML = sanitizeHtml(html);
+
+    // AI 리포트의 번호 매긴 소제목·머리 기호를 걷어내 한지 인쇄물처럼 정리합니다
+    const box = document.createElement("div");
+    box.innerHTML = sanitizeHtml(html);
+    box.querySelectorAll("h2, h3, h4").forEach(h => {
+      if (h.firstChild && h.firstChild.nodeType === 3) {
+        h.firstChild.textContent = h.firstChild.textContent.replace(/^\s*[■□▶▷●○◆◇·•\-–—]*\s*\d+\s*[.)]\s*/, "").replace(/^\s*[■□▶▷●○◆◇·•\-–—]+\s*/, "");
+      }
+    });
+    box.querySelectorAll("li").forEach(li => {
+      if (li.firstChild && li.firstChild.nodeType === 3) {
+        li.firstChild.textContent = li.firstChild.textContent.replace(/^\s*[—–\-·•]+\s*/, "");
+      }
+    });
+
+    $("report-body").innerHTML = box.innerHTML;
     $("sec-report").classList.remove("hidden");
     resetChat(payload);
     $("sec-report").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1254,6 +1275,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
 
     const payload = {
       name: lastMeta.name,
+      label: lastMeta.label,
       gender: lastMeta.gender,
       date: lastMeta.date,
       time: lastMeta.time,
@@ -1404,7 +1426,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     chatHistory = [];
     $("chat-log").innerHTML = "";
     $("chat-input").value = "";
-    const hello = "허허, 어서 오게, " + payload.name + " 님. 청월당 노인일세. " + payload.chart + " 원국은 위에서 봤지? 여기선 한자나 겁주는 말 없이, 궁금한 걸 하나씩 풀어 줄 테니 편하게 물어보게."
+    const hello = "허허, 어서 오게, " + payload.label + ". 청월당 노인일세. " + payload.chart + " 원국은 위에서 봤지? 여기선 한자나 겁주는 말 없이, 궁금한 걸 하나씩 풀어 줄 테니 편하게 물어보게."
       + (pack
         ? " 문답 " + pack + "회를 보탰으니 모두 " + chatLeft + "번 물어볼 수 있네."
         : " 맛보기로 한 번 물어볼 수 있네. 더 궁금하면 위에서 복채를 보태면 되고.")
