@@ -313,7 +313,7 @@
   .tier li + li { margin-top: 3px; }
   .tier-grid { grid-template-columns: 1fr; }
   .tier.locked { cursor: default; }
-  .pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; align-items: start; }
   @media (max-width: 480px) { .pack-grid { grid-template-columns: 1fr; } }
   .tier.hot {
     border-color: rgba(255, 122, 69, 0.55);
@@ -1012,6 +1012,11 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     if (DEBUG && detail) console.error("[청월당]", detail);
   }
 
+  // AI 응답이 문장 중간에서 끊겼는지 확인 (끊긴 리포트를 완성본처럼 보여주지 않음)
+  function looksComplete(html) {
+    return /<\/(p|ul|ol|li|div|h3|h4|table|blockquote)>\s*$/i.test(String(html || "").trim());
+  }
+
   function renderReport(html, payload) {
     $("report-title").textContent = "4. " + payload.name + " 님의 2027 정미년 리포트";
     $("report-meta").textContent = (pack ? "990원 기본 + " + pack + "회 충전" : "990원 기본 요약") + " · " + payload.chart;
@@ -1062,6 +1067,11 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
       try { data = JSON.parse(raw); }
       catch (e) { throw new Error("서버 응답을 읽지 못했습니다 (HTTP " + res.status + ") " + raw.slice(0, 160)); }
       if (!data || data.ok !== true || !data.html) throw new Error((data && data.error) || "리포트 내용이 비어 있습니다.");
+      if (!looksComplete(data.html)) {
+        $("err-msg").textContent = "AI가 답변을 문장 중간에서 끊었어요. 아래 버튼을 한 번 더 눌러 주세요.";
+        $("err-box").classList.remove("hidden");
+        return;
+      }
       renderReport(data.html, payload);
     } catch (err) {
       showError(err && err.message ? err.message : String(err));
@@ -1255,6 +1265,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
         plain = String(data.reply).replace(/```html|```/g, "").trim();
         html = replyToHtml(plain);
       } else if (data.html) {
+        if (!looksComplete(data.html)) throw new Error("답변이 중간에 끊겼습니다.");
         html = '<div class="chat-report">' + sanitizeHtml(data.html) + "</div>";
         plain = stripTags(data.html);
       }
