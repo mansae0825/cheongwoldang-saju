@@ -892,12 +892,14 @@
     background: var(--ink);
     color: #F6F1E6;
     font-family: "Song Myung", serif;
-    font-size: 14px;
+    font-size: 15px;
     letter-spacing: 0.02em;
     cursor: pointer;
     box-shadow: 0 8px 22px rgba(28, 25, 23, 0.30), inset 0 -3px 0 var(--seal);
+    transition: opacity 0.2s ease;
   }
   .fab-ask:active { transform: translateY(1px); }
+  @media (max-width: 700px) { .fab-ask.fab-hide { opacity: 0; pointer-events: none; } }
   .fab-mark {
     display: grid;
     place-items: center;
@@ -1840,6 +1842,9 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     }, 420);
     showToast("먼저 생년월일을 적어주면 바로 도사에게 물을 수 있네.");
   };
+
+  $("chat-input").addEventListener("focus", () => $("fab-ask").classList.add("fab-hide"));
+  $("chat-input").addEventListener("blur", () => $("fab-ask").classList.remove("fab-hide"));
 
   $("chat-send").onclick = () => askDosa($("chat-input").value);
   $("chat-input").addEventListener("keydown", e => {
