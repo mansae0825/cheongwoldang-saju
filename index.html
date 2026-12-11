@@ -1531,6 +1531,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     const parsed = extractKeywords(html);
     const box = document.createElement("div");
     box.innerHTML = sanitizeHtml(parsed.html);
+    stripKeywordLines(box);
     box.querySelectorAll("h2, h3, h4").forEach(h => {
       if (h.firstChild && h.firstChild.nodeType === 3) {
         h.firstChild.textContent = h.firstChild.textContent.replace(/^\s*[■□▶▷●○◆◇·•\-–—]*\s*\d+\s*[.)]\s*/, "").replace(/^\s*[■□▶▷●○◆◇·•\-–—]+\s*/, "");
