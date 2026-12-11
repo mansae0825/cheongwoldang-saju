@@ -99,21 +99,29 @@
     margin: 0 auto;
     width: 100%;
   }
-  .brand-pill {
+  .dosa-card {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
+    gap: 10px;
+    padding: 6px 16px 6px 6px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.92);
     border: 1px solid rgba(217, 119, 6, 0.22);
-    color: var(--gold-bright);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    margin-bottom: 12px;
-    box-shadow: 0 2px 8px rgba(180, 83, 9, 0.08);
+    margin-bottom: 14px;
+    box-shadow: 0 3px 12px rgba(180, 83, 9, 0.09);
   }
+  .dosa-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: 0 0 auto;
+    background: #FFF6E5;
+    border: 2px solid #FFF1D6;
+    box-shadow: 0 1px 4px rgba(120, 80, 10, 0.16);
+  }
+  .dosa-meta strong { display: block; font-size: 13px; font-weight: 800; line-height: 1.25; color: var(--gold-bright); }
+  .dosa-meta span { display: block; margin-top: 2px; font-size: 10.5px; color: var(--text-muted); letter-spacing: -0.01em; }
   .hero h1 {
     margin: 0 0 10px;
     font-family: "Hahmlet", serif;
@@ -498,12 +506,12 @@
   .chat-panel { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
   .chat-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
   .chat-avatar {
-    width: 38px; height: 38px; border-radius: 50%; flex: 0 0 auto;
-    display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 30% 25%, #FFE7A8, #F59E0B 72%);
-    color: #4A2C05; font-family: "Hahmlet", serif; font-weight: 700; font-size: 17px;
-    box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.28), 0 4px 14px rgba(245, 158, 11, 0.20);
+    width: 42px; height: 42px; border-radius: 50%; flex: 0 0 auto; overflow: hidden;
+    background: #FFF6E5;
+    border: 2px solid #FFF1D6;
+    box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.22), 0 4px 14px rgba(245, 158, 11, 0.16);
   }
+  .chat-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .chat-who { font-size: 13.5px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; }
   .chat-live { font-size: 10.5px; font-weight: 700; color: #15803D; display: inline-flex; align-items: center; gap: 4px; }
   .chat-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #22A06B; box-shadow: 0 0 6px rgba(34, 160, 107, 0.6); }
@@ -528,11 +536,11 @@
   .msg { display: flex; gap: 8px; align-items: flex-end; }
   .msg.user { justify-content: flex-end; }
   .msg-avatar {
-    width: 26px; height: 26px; border-radius: 50%; flex: 0 0 auto;
-    display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 30% 25%, #FFE7A8, #F59E0B 72%);
-    color: #4A2C05; font-family: "Hahmlet", serif; font-size: 12px; font-weight: 700;
+    width: 28px; height: 28px; border-radius: 50%; flex: 0 0 auto; overflow: hidden;
+    background: #FFF6E5;
+    border: 1px solid #FFE9C4;
   }
+  .msg-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .bubble { max-width: 86%; padding: 12px 15px; border-radius: 16px; font-size: 15.5px; line-height: 1.75; word-break: keep-all; }
   .bubble.assistant { background: #FFFFFF; border: 1px solid rgba(30, 36, 51, 0.09); border-bottom-left-radius: 5px; color: var(--text); box-shadow: 0 2px 8px rgba(120, 88, 24, 0.05); }
   .bubble.assistant p { margin: 0 0 11px; }
@@ -757,7 +765,13 @@
     <span class="spark c">✦</span>
   </div>
   <div class="hero-inner">
-    <div class="brand-pill">🌙 청월당 도사 · 2027 정미년(丁未年)</div>
+    <div class="dosa-card">
+      <img class="dosa-avatar" src="dosa-face.webp" alt="청월당 도사님">
+      <div class="dosa-meta">
+        <strong>청월당 도사님</strong>
+        <span>2027 정미년 · 궁금한 건 뭐든 물어보세요</span>
+      </div>
+    </div>
     <h1>사주 어려운 말, 이제 그만!<br>초등학생도 이해하는 990원 사주</h1>
     <p class="hero-sub">도화살·용신 같은 어려운 사주 용어도 쉬운 일상어로 풀어서, 궁금한 것만 카톡처럼 바로 답해드려요.</p>
     <div class="hero-chips">
@@ -818,7 +832,7 @@
   <section class="section section-gold">
     <div class="sec-head">
       <h2 class="sec-title">1. 내 사주 알려주기</h2>
-      <span class="sec-sub">양력 기준 · 무료 원국 조회</span>
+      <span class="sec-sub">양력 기준 · 도사님이 무료로 봐드려요</span>
     </div>
     <div class="form-grid">
       <div class="field">
@@ -939,7 +953,7 @@
 
     <div class="loading-box hidden" id="loading-box">
       <div class="spinner"></div>
-      <div class="loading-title">사주 원국이랑 2027년 흐름을 살펴보는 중이에요...</div>
+      <div class="loading-title">도사님이 사주 원국이랑 2027년 흐름을 살펴보고 있어요...</div>
       <div class="loading-sub">청월당 AI 명리 엔진이 리포트를 쓰고 있어요 · 보통 5~20초 (<span id="loading-elapsed">0</span>초)</div>
     </div>
 
@@ -963,9 +977,9 @@
 
     <div class="chat-panel" id="sec-chat">
       <div class="chat-head">
-        <div class="chat-avatar">🌙</div>
+        <div class="chat-avatar"><img src="dosa-face.webp" alt="청월당 도사님"></div>
         <div>
-          <div class="chat-who">청월당 도사 <span class="chat-live">실시간</span></div>
+          <div class="chat-who">청월당 도사님과 대화 중 <span class="chat-live">실시간</span></div>
           <div class="chat-sub"><span id="chat-tier-label">990원 기본</span> · 남은 질문 <strong id="chat-left">1</strong>/<span id="chat-total">1</span>회</div>
         </div>
       </div>
@@ -1305,7 +1319,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     } else {
       const av = document.createElement("div");
       av.className = "msg-avatar";
-      av.textContent = "🌙";
+      av.innerHTML = '<img src="dosa-face.webp" alt="">';
       const b = document.createElement("div");
       b.className = "bubble assistant";
       b.innerHTML = content;
@@ -1328,7 +1342,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
   function addTyping() {
     const row = document.createElement("div");
     row.className = "msg assistant";
-    row.innerHTML = '<div class="msg-avatar">🌙</div><div class="bubble assistant"><span class="typing"><i></i><i></i><i></i></span></div>';
+    row.innerHTML = '<div class="msg-avatar"><img src="dosa-face.webp" alt=""></div><div class="bubble assistant"><span class="typing"><i></i><i></i><i></i></span></div>';
     $("chat-log").appendChild(row);
     scrollChat();
     return row;
@@ -1370,11 +1384,11 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     chatHistory = [];
     $("chat-log").innerHTML = "";
     $("chat-input").value = "";
-    const hello = "안녕하세요, " + payload.name + " 님. " + payload.chart + " 원국과 2027 정미년 리포트는 위에서 보셨죠. 여기서부터는 제가 직접 답해드려요."
+    const hello = "안녕하세요, " + payload.name + " 님! 청월당 도사예요. " + payload.chart + " 원국이랑 2027 정미년 이야기는 위에서 보셨죠? 여기서부터는 궁금한 걸 편하게 물어보시면 제가 하나씩 쉽게 풀어드릴게요."
       + (pack
-        ? " 충전하신 " + pack + "회 팩까지 합쳐 질문 " + chatLeft + "회가 들어 있습니다."
-        : " 맛보기 질문 1회가 들어 있어요. 부족하면 위 충전 팩으로 늘릴 수 있습니다.")
-      + " 생년월일만으로는 알 수 없는 고민, 편하게 물어보세요.";
+        ? " 충전하신 " + pack + "회 팩까지 합쳐 질문 " + chatLeft + "회가 들어 있어요."
+        : " 맛보기 질문 1회가 들어 있어요. 더 필요하면 위 충전 팩으로 늘리시면 됩니다.")
+      + " 사주에 안 나오는 고민도 좋으니, 편하게 말씀하세요."; 
     addMsg("assistant", replyToHtml(hello));
     renderChips();
     updateChatMeta();
