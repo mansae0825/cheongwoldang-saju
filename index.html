@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>청월당 · 2027 정미년 AI 사주 명리</title>
+<meta name="description" content="생년월일시만 입력하면 절입일·진태양시까지 계산해 내 사주 원국과 2027년 흐름을 정확히 짚어드립니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="청월당 · 2027 정미년 AI 사주 명리">
+<meta property="og:description" content="만세력으로 정확히 세우는 내 사주 원국 · 오행 밸런스 무료 확인">
+<meta property="og:image" content="hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070A12;
+    --bg-elev: #101524;
+    --bg-card: #151B2E;
+    --bg-input: #0C101C;
+    --border: rgba(227, 185, 110, 0.24);
+    --border-soft: rgba(255, 255, 255, 0.08);
+    --text: #F4F1EA;
+    --text-muted: #A6ACB8;
+    --text-dim: #6E7687;
+    --gold: #E3B96E;
+    --gold-bright: #F7D794;
+    --gold-dim: rgba(227, 185, 110, 0.14);
+    --wood: #4CAF82;
+    --fire: #E05A47;
+    --earth: #D9A441;
+    --metal: #C8CED8;
+    --water: #4B7BE5;
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 28px 20px 26px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 28%;
+    opacity: 0.74;
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+      rgba(7, 10, 18, 0.25) 0%,
+      rgba(7, 10, 18, 0.64) 55%,
+      rgba(7, 10, 18, 0.98) 100%);
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 528px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(16, 21, 36, 0.84);
+    border: 1px solid var(--border);
+    color: var(--gold-bright);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-family: "Hahmlet", serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+    color: #FFFDF8;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
+  }
+  .hero p { margin: 0; font-size: 14px; color: #D5D9E2; }
+
+  /* Card Sections */
+  .section {
+    margin-top: 18px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .section-gold {
+    border-color: var(--border);
+    background: linear-gradient(180deg, #121829 0%, #0E1320 100%);
+  }
+  .hidden { display: none; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sec-title {
+    margin: 0;
+    font-family: "Hahmlet", serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--gold-bright);
+  }
+  .sec-sub { font-size: 12px; color: var(--text-muted); }
+
+  /* Form */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+  input[type="text"], input[type="date"], input[type="time"] {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    background: var(--bg-input);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+  input:focus { border-color: var(--gold); }
+
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--bg-input);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    height: 44px;
+  }
+  .seg button {
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .seg button.active {
+    background: var(--gold-dim);
+    color: var(--gold-bright);
+    border: 1px solid rgba(227, 185, 110, 0.35);
+  }
+
+  .check-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .check-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .check-row input[type="checkbox"] { accent-color: var(--gold); width: 16px; height: 16px; }
+
+  .btn-primary {
+    margin-top: 14px;
+    width: 100%;
+    height: 50px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #E6BE73 0%, #C89643 100%);
+    color: #161107;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(227, 185, 110, 0.24);
+  }
+  .btn-primary:active { transform: scale(0.99); }
+
+  /* 4 Pillars */
+  .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .pillar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .pillar.day-master { border-color: rgba(227, 185, 110, 0.55); }
+  .p-label { font-size: 11px; color: var(--text-dim); margin-bottom: 6px; }
+  .p-ten { font-size: 11px; color: var(--gold); min-height: 16px; margin-bottom: 4px; font-weight: 600; }
+  .char-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 4px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    background: rgba(255,255,255,0.03);
+  }
+  .char-hanja { font-family: "Hahmlet", serif; font-size: 24px; font-weight: 700; line-height: 1.1; }
+  .char-kor { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .p-branch-ten { font-size: 11px; color: var(--text-muted); }
+
+  .el-목 { color: var(--wood); } .el-화 { color: var(--fire); } .el-토 { color: var(--earth); } .el-금 { color: var(--metal); } .el-수 { color: var(--water); }
+  .bg-목 { background: rgba(76, 175, 130, 0.14); border: 1px solid rgba(76, 175, 130, 0.35); }
+  .bg-화 { background: rgba(224, 90, 71, 0.14); border: 1px solid rgba(224, 90, 71, 0.35); }
+  .bg-토 { background: rgba(217, 164, 65, 0.14); border: 1px solid rgba(217, 164, 65, 0.35); }
+  .bg-금 { background: rgba(200, 206, 216, 0.12); border: 1px solid rgba(200, 206, 216, 0.32); }
+  .bg-수 { background: rgba(75, 123, 229, 0.14); border: 1px solid rgba(75, 123, 229, 0.35); }
+
+  .oheng-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .oh-row { display: grid; grid-template-columns: 44px 1fr 48px; align-items: center; gap: 10px; font-size: 12px; }
+  .oh-track { height: 9px; background: rgba(255, 255, 255, 0.06); border-radius: 999px; overflow: hidden; }
+  .oh-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+  .oh-pct { text-align: right; font-family: "JetBrains Mono", monospace; color: var(--text-muted); font-size: 11px; }
+
+  .summary-box {
+    margin-top: 14px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-soft);
+    font-size: 14px;
+    color: #E7E4DC;
+  }
+  .summary-box strong { color: var(--gold-bright); }
+
+  /* Pricing */
+  .tier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 480px) { .tier-grid { grid-template-columns: 1fr; } }
+  .tier {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 14px;
+    cursor: pointer;
+  }
+  .tier.selected {
+    border-color: var(--gold);
+    background: linear-gradient(180deg, rgba(227, 185, 110, 0.11) 0%, #151B2E 100%);
+  }
+  .tier-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #161107;
+    margin-bottom: 6px;
+  }
+  .tier-badge.lite { background: rgba(255,255,255,0.12); color: var(--text); }
+  .tier-name { font-family: "Hahmlet", serif; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .tier-price { font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 700; color: var(--gold-bright); margin-bottom: 8px; }
+  .tier-price span { font-size: 12px; color: var(--text-dim); text-decoration: line-through; margin-left: 6px; font-weight: 400; }
+  .tier ul { margin: 0; padding-left: 16px; font-size: 12.5px; color: var(--text-muted); }
+  .tier li + li { margin-top: 3px; }
+
+  .card-preview {
+    margin-top: 14px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .card-preview img { display: block; width: 100%; max-height: 240px; object-fit: cover; opacity: 0.85; }
+  .card-preview-cap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 14px;
+    background: linear-gradient(180deg, transparent 40%, rgba(7,10,18,0.92) 100%);
+    font-size: 13px;
+    color: var(--gold-bright);
+    font-weight: 600;
+  }
+
+  .lead-box {
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: 14px;
+    background: rgba(227, 185, 110, 0.08);
+    border: 1px solid var(--border);
+  }
+  .lead-box h3 { margin: 0 0 6px; font-family: "Hahmlet", serif; font-size: 16px; color: var(--gold-bright); }
+  .lead-box p { margin: 0 0 12px; font-size: 13px; color: #E2DFD7; }
+  .done-box {
+    text-align: center;
+    padding: 18px 10px;
+  }
+  .done-box h3 { margin: 0 0 6px; color: var(--gold-bright); font-family: "Hahmlet", serif; }
+  .done-box p { margin: 0; font-size: 13.5px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-bg" src="hero.png" alt="청월당 천문 오행 일러스트">
+  <div class="hero-scrim"></div>
+  <div class="hero-inner">
+    <div class="brand-pill">✦ 청월당 AI 명리 · 2027 정미년(丁未年)</div>
+    <h1>5만 원짜리 뻔한 사주 보고<br>또 속으셨나요?</h1>
+    <p>듣기 좋은 말만 늘어놓는 운세는 빼고, 만세력으로 원국을 세워 2027년 터지는 달과 조심할 달만 냉정하게 짚어드립니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="section section-gold">
+    <div class="sec-head">
+      <h2 class="sec-title">1. 내 사주 정보 입력</h2>
+      <span class="sec-sub">양력 기준 · 무료 원국 조회</span>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="inp-name">이름 또는 별명</label>
+        <input id="inp-name" type="text" placeholder="예: 민지">
+      </div>
+      <div class="field">
+        <label>성별</label>
+        <div class="seg">
+          <button type="button" id="btn-m" class="active">남성</button>
+          <button type="button" id="btn-f">여성</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="inp-date">생년월일 (양력)</label>
+        <input id="inp-date" type="date" value="1996-05-15">
+      </div>
+      <div class="field">
+        <label for="inp-time">태어난 시간</label>
+        <input id="inp-time" type="time" value="14:30">
+      </div>
+    </div>
+    <div class="check-row">
+      <label><input type="checkbox" id="chk-unknown-time"> 태어난 시간 모름</label>
+      <label><input type="checkbox" id="chk-solar-corr" checked> 한국 진태양시(-30분) 보정</label>
+    </div>
+    <button type="button" class="btn-primary" id="btn-calc">무료로 내 사주 원국 보기</button>
+  </section>
+
+  <section class="section hidden" id="sec-chart">
+    <div class="sec-head">
+      <h2 class="sec-title" id="chart-title">2. 사주 원국</h2>
+      <span class="sec-sub" id="chart-meta"></span>
+    </div>
+    <div class="pillars" id="pillars-grid"></div>
+    <div class="oheng-list" id="oheng-bars"></div>
+    <div class="summary-box" id="free-summary"></div>
+  </section>
+
+  <section class="section section-gold hidden" id="sec-pricing">
+    <div class="sec-head">
+      <h2 class="sec-title">3. 2027 정미년 심층 리포트</h2>
+      <span class="sec-sub">얼리버드 신청</span>
+    </div>
+    <div class="tier-grid">
+      <div class="tier" id="tier-lite">
+        <span class="tier-badge lite">가벼운 입문</span>
+        <div class="tier-name">2027 핵심 요약</div>
+        <div class="tier-price">1,900원 <span>5,000원</span></div>
+        <ul>
+          <li>2027 정미년 핵심 총운</li>
+          <li>돈이 들어오는 달 & 조심할 달</li>
+          <li>올해의 한 줄 처방</li>
+        </ul>
+      </div>
+      <div class="tier selected" id="tier-pro">
+        <span class="tier-badge">BEST · 93% 선택</span>
+        <div class="tier-name">정밀 풀패키지</div>
+        <div class="tier-price">9,900원 <span>29,000원</span></div>
+        <ul>
+          <li>1,900원 핵심 요약 전체 포함</li>
+          <li>평생 재물·직장/사업 루트</li>
+          <li>부족한 오행 개운법 & 운명 카드</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card-preview">
+      <img src="card-art.png" alt="나만의 운명 카드 미리보기">
+      <div class="card-preview-cap">✦ 시그니처 리포트에는 나만의 2027 운명 카드가 함께 제공됩니다</div>
+    </div>
+
+    <button type="button" class="btn-primary" id="btn-cta">선택한 리포트 받아보기</button>
+
+    <div class="lead-box hidden" id="lead-box">
+      <h3>🎉 오픈 기념 얼리버드 우선 발송</h3>
+      <p>현재 1차 오픈 테스트 기간으로 결제 전 사전 신청을 받고 있어요. 연락처를 남겨주시면 순차적으로 리포트와 오픈 특가 안내를 보내드립니다.</p>
+      <div class="field full">
+        <label for="inp-contact">이메일 또는 카카오톡 ID</label>
+        <input id="inp-contact" type="text" placeholder="example@email.com 또는 카톡 ID">
+      </div>
+      <button type="button" class="btn-primary" id="btn-submit-lead">사전 신청 완료하기</button>
+    </div>
+
+    <div class="lead-box done-box hidden" id="done-box">
+      <h3>✓ 신청이 접수되었습니다</h3>
+      <p id="done-desc">입력하신 사주 원국을 바탕으로 리포트 준비가 완료되면 안내드리겠습니다.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+// 광고 추적용 설정 슬롯 (필요 시 ID 입력)
+const CONFIG = {
+  META_PIXEL_ID: "",
+  WEBHOOK_URL: ""
+};
+
+(function() {
+  const STEMS = ["갑","을","병","정","무","기","경","신","임","계"];
+  const HANJA_S = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+  const STEM_EL = ["목","목","화","화","토","토","금","금","수","수"];
+  const BRANCHES = ["자","축","인","묘","진","사","오","미","신","유","술","해"];
+  const HANJA_B = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+  const BRANCH_EL = ["수","토","목","목","토","화","화","토","금","금","토","수"];
+  const BRANCH_MAIN_STEM = [9,5,0,1,4,2,3,5,6,7,4,8];
+  const TEN_GODS = ["비견","겁재","식신","상관","편재","정재","편관","정관","편인","정인"];
+
+  function getTenGod(d, t) {
+    const dEl = Math.floor(d / 2), tEl = Math.floor(t / 2);
+    return TEN_GODS[((tEl - dEl + 5) % 5) * 2 + ((d % 2) === (t % 2) ? 0 : 1)];
+  }
+  function jdn(y, m, d) {
+    if (m <= 2) { y -= 1; m += 12; }
+    const a = Math.floor(y / 100), b = 2 - a + Math.floor(a / 4);
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + b - 1524;
+  }
+  function sunLonUTC(dateObj) {
+    const jd = dateObj.getTime() / 86400000 + 2440587.5, n = jd - 2451545.0;
+    const L = ((280.460 + 0.9856474 * n) % 360 + 360) % 360;
+    const g = ((357.528 + 0.9856003 * n) % 360 + 360) % 360 * Math.PI / 180;
+    return ((L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) % 360 + 360) % 360;
+  }
+  function computeSaju(dateStr, timeStr, unknownTime, solarCorr) {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    let hh = 12, mm = 0;
+    if (!unknownTime && timeStr) [hh, mm] = timeStr.split(":").map(Number);
+    const totalMin = hh * 60 + mm - (solarCorr && !unknownTime ? 30 : 0);
+    const adjH = Math.floor((((totalMin % 1440) + 1440) % 1440) / 60);
+    const lon = sunLonUTC(new Date(Date.UTC(y, m - 1, d, hh, mm) - 9 * 3600000));
+    let sy = y; if (m <= 2 && lon >= 270 && lon < 315) sy = y - 1;
+    const yStem = ((sy - 4) % 10 + 10) % 10, yBranch = ((sy - 4) % 12 + 12) % 12;
+    const mOff = Math.floor(((lon - 315 + 360) % 360) / 30);
+    const mBranch = (mOff + 2) % 12, mStem = ([2,4,6,8,0][yStem % 5] + mOff) % 10;
+    const dIdx = ((jdn(y, m, d) + 49) % 60 + 60) % 60;
+    const dStem = dIdx % 10, dBranch = dIdx % 12;
+    let hour = null;
+    if (!unknownTime) {
+      const hb = Math.floor(((adjH + 1) % 24) / 2);
+      hour = { s: ([0,2,4,6,8][dStem % 5] + hb) % 10, b: hb };
+    }
+    return { year: {s:yStem, b:yBranch}, month: {s:mStem, b:mBranch}, day: {s:dStem, b:dBranch}, hour };
+  }
+
+  const TRAITS = {
+    0: "추진력과 독립심이 강해 자기 판을 주도할 때 에너지가 살아나는 개척가 기질입니다.",
+    1: "유연한 적응력과 눈치가 빨라 부드럽게 사람을 내 편으로 만드는 힘이 있습니다.",
+    2: "밝고 솔직하며 주변 분위기를 끌어올리는 화끈한 매력의 소유자입니다.",
+    3: "섬세한 집중력이 뛰어나며 한 분야를 깊게 파고드는 장인 기질이 있습니다.",
+    4: "묵직한 신뢰감과 중심을 잡는 힘이 강해 쉽게 흔들리지 않는 편입니다.",
+    5: "현실 감각이 뛰어나고 복잡한 일을 차분하게 정리해 결과를 내는 실속파입니다.",
+    6: "결단력과 실행력이 분명하고 압박이 클수록 집중력이 올라가는 타입입니다.",
+    7: "기준이 뚜렷하고 디테일에 강해 완성도로 승부를 보는 성향입니다.",
+    8: "생각의 스케일이 크고 흐름을 읽어 크게 움직일 때 빛을 발합니다.",
+    9: "직관과 센스가 뛰어나 조용히 정보를 모았다가 타이밍에 한 수를 두는 전략가입니다."
+  };
+
+  let gender = "M", tier = "pro", lastChart = null;
+  const $ = id => document.getElementById(id);
+
+  $("btn-m").onclick = () => { gender = "M"; $("btn-m").classList.add("active"); $("btn-f").classList.remove("active"); };
+  $("btn-f").onclick = () => { gender = "F"; $("btn-f").classList.add("active"); $("btn-m").classList.remove("active"); };
+  $("chk-unknown-time").onchange = () => { $("inp-time").disabled = $("chk-unknown-time").checked; };
+  $("tier-lite").onclick = () => { tier = "lite"; $("tier-lite").classList.add("selected"); $("tier-pro").classList.remove("selected"); };
+  $("tier-pro").onclick = () => { tier = "pro"; $("tier-pro").classList.add("selected"); $("tier-lite").classList.remove("selected"); };
+
+  $("btn-calc").onclick = () => {
+    const name = ($("inp-name").value || "회원").trim();
+    const date = $("inp-date").value || "1996-05-15";
+    const time = $("inp-time").value || "14:30";
+    const unk = $("chk-unknown-time").checked;
+    const sol = $("chk-solar-corr").checked;
+    const res = computeSaju(date, time, unk, sol);
+    lastChart = `${STEMS[res.year.s]}${BRANCHES[res.year.b]}·${STEMS[res.month.s]}${BRANCHES[res.month.b]}·${STEMS[res.day.s]}${BRANCHES[res.day.b]}`;
+
+    $("chart-title").textContent = `2. ${name} 님의 사주 원국`;
+    $("chart-meta").textContent = `${date} ${unk ? "시간 미상" : time}`;
+
+    const cols = [{k:"시주",d:res.hour},{k:"일주(나)",d:res.day,day:true},{k:"월주",d:res.month},{k:"년주",d:res.year}];
+    $("pillars-grid").innerHTML = cols.map(c => {
+      if (!c.d) return `<div class="pillar"><div class="p-label">${c.k}</div><div class="p-ten">-</div><div class="char-box"><span class="char-hanja">?</span><span class="char-kor">미상</span></div><div class="char-box"><span class="char-hanja">?</span><span class="char-kor">미상</span></div><div class="p-branch-ten">-</div></div>`;
+      const sEl = STEM_EL[c.d.s], bEl = BRANCH_EL[c.d.b];
+      return `<div class="pillar ${c.day?"day-master":""}">
+        <div class="p-label">${c.k}</div>
+        <div class="p-ten">${c.day?"일간(본인)":getTenGod(res.day.s,c.d.s)}</div>
+        <div class="char-box bg-${sEl}"><span class="char-hanja el-${sEl}">${HANJA_S[c.d.s]}</span><span class="char-kor">${STEMS[c.d.s]}(${sEl})</span></div>
+        <div class="char-box bg-${bEl}"><span class="char-hanja el-${bEl}">${HANJA_B[c.d.b]}</span><span class="char-kor">${BRANCHES[c.d.b]}(${bEl})</span></div>
+        <div class="p-branch-ten">${getTenGod(res.day.s,BRANCH_MAIN_STEM[c.d.b])}</div>
+      </div>`;
+    }).join("");
+
+    const counts = {"목":0,"화":0,"토":0,"금":0,"수":0};
+    [res.year,res.month,res.day,res.hour].forEach(p => { if(p){ counts[STEM_EL[p.s]]++; counts[BRANCH_EL[p.b]]++; }});
+    const tot = Object.values(counts).reduce((a,b)=>a+b,0) || 1;
+    const colors = {"목":"var(--wood)","화":"var(--fire)","토":"var(--earth)","금":"var(--metal)","수":"var(--water)"};
+    $("oheng-bars").innerHTML = ["목","화","토","금","수"].map(el => {
+      const pct = Math.round((counts[el]/tot)*100);
+      return `<div class="oh-row"><span class="el-${el}" style="font-weight:700">${el}(${counts[el]})</span><div class="oh-track"><div class="oh-fill" style="width:${pct}%;background:${colors[el]}"></div></div><span class="oh-pct">${pct}%</span></div>`;
+    }).join("");
+
+    const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+    $("free-summary").innerHTML = `<strong>${STEMS[res.day.s]}(${STEM_EL[res.day.s]}) 일간</strong> · 최강 기운 <strong>${sorted[0][0]}</strong> / 보완 기운 <strong>${sorted[sorted.length-1][0]}</strong><br>${TRAITS[res.day.s]}`;
+
+    $("sec-chart").classList.remove("hidden");
+    $("sec-pricing").classList.remove("hidden");
+    $("sec-chart").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  $("btn-cta").onclick = () => {
+    $("lead-box").classList.remove("hidden");
+    $("done-box").classList.add("hidden");
+    $("lead-box").scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  $("btn-submit-lead").onclick = () => {
+    const contact = $("inp-contact").value.trim();
+    if (!contact) { $("inp-contact").focus(); return; }
+    if (CONFIG.WEBHOOK_URL) {
+      fetch(CONFIG.WEBHOOK_URL, {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ name: $("inp-name").value, gender, date: $("inp-date").value, time: $("inp-time").value, tier, chart: lastChart, contact })
+      }).catch(()=>{});
+    }
+    $("lead-box").classList.add("hidden");
+    $("done-desc").textContent = `${contact} 앞으로 원국(${lastChart}) 기반 리포트 안내를 보내드릴게요.`;
+    $("done-box").classList.remove("hidden");
+  };
+})();
+</script>
+</body>
+</html>
