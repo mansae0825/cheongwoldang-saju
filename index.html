@@ -1096,48 +1096,49 @@
     <div class="sec-head">
       <span class="sec-seal" aria-hidden="true">酬</span>
       <h2>복채는 이렇게 받네</h2>
-      <span class="sec-sub">한 번에 500원, 더 물어볼 게 있으면 그때만 보태면 되네.</span>
+      <span class="sec-sub">셋 중에 하나만 고르면 되네. 고른 칸의 복채가 그대로 받을 복채일세.</span>
     </div>
 
     <div class="ledger">
-      <div class="tier selected locked" id="tier-base">
-        <span class="tier-badge">기본</span>
+      <div class="tier selected" id="tier-base">
+        <span class="tier-badge">1번</span>
         <div class="tier-head">
-          <div class="tier-name">기본 문답</div>
+          <div class="tier-name">간략풀이</div>
           <div class="tier-price">복채 500원</div>
         </div>
-        <div class="tier-per">맛보기 문답 1회 포함</div>
+        <div class="tier-per">사주 총본 간략풀이 · 추가 문답 없음</div>
         <ul>
           <li>만세력으로 세운 내 사주 원국 한 장</li>
           <li>2027 정미년에 걸리는 것 하나 짚어 주기</li>
-          <li>도사에게 <strong>맛보기 문답 1회</strong></li>
+          <li><strong>문답 없이</strong> 여기까지</li>
         </ul>
       </div>
 
       <div class="tier" id="pack-5">
-        <span class="tier-badge">문답 더</span>
+        <span class="tier-badge">2번</span>
         <div class="tier-head">
           <div class="tier-name">문답 5회</div>
           <div class="tier-price">복채 1,500원</div>
         </div>
-        <div class="tier-per">회당 300원 · 기본 문답과 합쳐 여섯 번</div>
+        <div class="tier-per">간략풀이 + 문답 5회 · 회당 300원</div>
         <ul>
-          <li>처음 물은 것에 이어서 꼬리를 무는 문답</li>
+          <li>처음 물은 것에 이어서 꼬리를 무는 문답 5회</li>
         </ul>
       </div>
 
       <div class="tier" id="pack-10">
         <div class="tier-flags">
-          <span class="hot-badge">반값</span>
-          <span class="deal-timer" id="deal-timer" role="timer" aria-live="off">⏳ 1분 한정 반값 · <strong class="dt-clock" id="deal-clock">01:00</strong></span>
+          <span class="tier-badge">3번</span>
+          <span class="hot-badge">특가</span>
+          <span class="deal-timer" id="deal-timer" role="timer" aria-live="off">⏳ 서비스 출시기념 1분 특가 · <strong class="dt-clock" id="deal-clock">00:59</strong></span>
         </div>
         <div class="tier-head">
           <div class="tier-name">문답 10회<span class="tier-note">가장 많이들 하네</span></div>
           <div class="tier-price">복채 2,500원</div>
         </div>
-        <div class="tier-per">회당 250원 · <em>반값으로 받네</em></div>
+        <div class="tier-per">간략풀이 + 문답 10회 · 회당 250원</div>
         <ul>
-          <li>대화형 문답 열 번 더 (모두 열한 번)</li>
+          <li>대화형 문답 열 번</li>
           <li>2027 정미년 <strong>운명 카드</strong> 한 장 곁들여</li>
         </ul>
       </div>
@@ -1145,13 +1146,13 @@
 
     <div class="total-line">
       <div>
-        <span class="tl-label">받을 복채</span>
-        <span class="tl-detail" id="total-detail">기본 문답 + 맛보기 문답 1회</span>
+        <span class="tl-label">받을 복채 (고른 칸 하나만)</span>
+        <span class="tl-detail" id="total-detail">간략풀이만 · 추가 문답 없음</span>
       </div>
       <strong id="total-amount">500원</strong>
     </div>
 
-    <p class="pack-note">사주는 한 장 받고 끝나는 게 아니라, 궁금할 때마다 물어보는 이야기일세. 500원으로 문을 열고, 더 묻고 싶을 때만 복채를 보태게.</p>
+    <p class="pack-note">셋은 더하는 값이 아니라 따로 고르는 값일세. 간략풀이만 원하면 500원, 도사와 이야기하고 싶으면 문답 5회 1,500원이나 문답 10회 2,500원 하나만 내면 되네.</p>
 
     <div class="consent-box">
       <label class="consent-check">
@@ -1169,7 +1170,7 @@
       <div class="consent-warn hidden" id="consent-warn">이야기를 들으시려면 동의에 체크해 주게.</div>
     </div>
 
-    <button type="button" class="btn-primary" id="btn-report">정미년 이야기 받아 보기</button>
+    <button type="button" class="btn-primary" id="btn-report">500원으로 간략풀이 받아 보기</button>
 
     <div class="loading-box hidden" id="loading-box">
       <div class="spinner"></div>
@@ -1213,13 +1214,13 @@
         <div class="chat-avatar"><img src="dosa-face.webp" alt="청월당 도사"></div>
         <div>
           <div class="chat-who">청월당 도사 <span class="chat-live">문답 중</span></div>
-          <div class="chat-sub"><span id="chat-tier-label">복채 500원</span> · 남은 문답 <strong id="chat-left">1</strong>/<span id="chat-total">1</span>회</div>
+          <div class="chat-sub"><span id="chat-tier-label">간략풀이 (500원)</span><span id="chat-remain" class="hidden"> · 남은 문답 <strong id="chat-left">0</strong>/<span id="chat-total">0</span>회</span><span id="chat-nocount"> · 추가 문답 없음</span></div>
         </div>
       </div>
       <div class="chat-shop">
-        <span class="chat-shop-label">문답 더 보태기</span>
-        <button type="button" class="shop-pill" data-pack="5">5회 · 1,500원</button>
-        <button type="button" class="shop-pill hot" data-pack="10">10회 · 2,500원 <em>반값</em></button>
+        <span class="chat-shop-label">다른 복채로 바꾸기</span>
+        <button type="button" class="shop-pill" data-pack="5">문답 5회 · 1,500원</button>
+        <button type="button" class="shop-pill hot" data-pack="10">문답 10회 · 2,500원 <em>특가</em></button>
       </div>
       <div class="chat-log" id="chat-log" aria-live="polite"></div>
       <div class="chat-chips" id="chat-chips"></div>
@@ -1228,10 +1229,10 @@
         <button type="button" id="chat-send">보내기</button>
       </div>
       <div class="chat-limit hidden" id="chat-limit">
-        <strong>문답을 다 썼네.</strong> 복채를 보태면 이야기를 이어갈 수 있네.
+        <strong>남은 문답이 없네.</strong> 문답 패키지로 바꾸면 이야기를 이어갈 수 있네.
         <div class="pack-mini">
           <button type="button" data-pack="5">문답 5회 · 1,500원<span>회당 300원</span></button>
-          <button type="button" class="hot" data-pack="10">문답 10회 · 2,500원<span>회당 250원 · 반값</span></button>
+          <button type="button" class="hot" data-pack="10">문답 10회 · 2,500원<span>회당 250원</span></button>
         </div>
       </div>
     </div>
@@ -1317,16 +1318,18 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     9: "직관과 센스가 뛰어나 조용히 정보를 모았다가 타이밍에 한 수를 두는 전략가입니다."
   };
 
-  let gender = "M", pack = null, lastChart = null, lastElements = "", lastMeta = null, lastStats = null;
+  let gender = "M", pack = 0, lastChart = null, lastElements = "", lastMeta = null, lastStats = null;
   const $ = id => document.getElementById(id);
 
-  // 복채 500원 기본 + 문답 충전
-  const BASE_PRICE = 500;
-  const BASE_QUESTIONS = 1;
+  // 복채는 기본료에 더하는 방식이 아니라, 셋 중 하나만 고르는 단독 패키지
   const PACKS = {
-    5: { questions: 5, price: 1500, per: 300 },
-    10: { questions: 10, price: 2500, per: 250 }
+    0:  { name: "간략풀이",  price: 500,  questions: 0,  per: 0 },
+    5:  { name: "문답 5회",  price: 1500, questions: 5,  per: 300 },
+    10: { name: "문답 10회", price: 2500, questions: 10, per: 250 }
   };
+  const packInfo = () => PACKS[pack] || PACKS[0];
+  const packLabel = () => packInfo().name + " (" + money(packInfo().price) + ")";
+  const payLabel = () => money(packInfo().price) + "으로 " + (pack === 0 ? "간략풀이" : "간략풀이 + " + packInfo().name) + " 받아 보기";
 
   $("btn-m").onclick = () => { gender = "M"; $("btn-m").classList.add("active"); $("btn-f").classList.remove("active"); };
   $("btn-f").onclick = () => { gender = "F"; $("btn-f").classList.add("active"); $("btn-m").classList.remove("active"); };
@@ -1335,27 +1338,33 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
   function money(n) { return n.toLocaleString("ko-KR") + "원"; }
 
   function renderPackState() {
-    $("tier-base").classList.toggle("selected", !pack);
+    $("tier-base").classList.toggle("selected", pack === 0);
     $("pack-5").classList.toggle("selected", pack === 5);
     $("pack-10").classList.toggle("selected", pack === 10);
-    const total = BASE_PRICE + (pack ? PACKS[pack].price : 0);
-    $("total-amount").textContent = money(total);
-    $("total-detail").textContent = pack
-      ? "기본 문답 500원 + 문답 " + pack + "회 " + money(PACKS[pack].price)
-      : "기본 문답 + 맛보기 문답 1회";
+    const info = packInfo();
+    $("total-amount").textContent = money(info.price);
+    $("total-detail").textContent = pack === 0
+      ? "간략풀이만 · 추가 문답 없음"
+      : "간략풀이 + " + info.name + " · 회당 " + money(info.per);
+    const btn = $("btn-report");
+    if (btn && !btn.disabled) btn.textContent = payLabel();
   }
 
   function selectPack(n) {
-    pack = (pack === n) ? null : n;
+    if (!PACKS[n]) return;
+    const prev = pack;
+    pack = n;
     renderPackState();
+    if (chatCtx && prev !== n) applyPack(n);
   }
 
+  $("tier-base").onclick = () => selectPack(0);
   $("pack-5").onclick = () => selectPack(5);
   $("pack-10").onclick = () => selectPack(10);
   renderPackState();
 
-  /* 복채 10회 칸 · 1분 한정 반값 카운트다운 (복채 구역이 열릴 때 01:00부터) */
-  const DEAL_SECONDS = 60;
+  /* 복채 10회 칸 · 서비스 출시기념 1분 특가 카운트다운 (복채 구역이 열릴 때 00:59부터) */
+  const DEAL_SECONDS = 59;
   let dealLeft = DEAL_SECONDS, dealTick = null, dealStarted = false;
   function dealMMSS(n) {
     return String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0");
@@ -1364,11 +1373,11 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     const box = $("deal-timer");
     if (!box) return;
     if (dealLeft > 0) {
-      box.innerHTML = '⏳ 1분 한정 반값 · <strong class="dt-clock" id="deal-clock">' + dealMMSS(dealLeft) + '</strong>';
+      box.innerHTML = '⏳ 서비스 출시기념 1분 특가 · <strong class="dt-clock" id="deal-clock">' + dealMMSS(dealLeft) + '</strong>';
       box.classList.toggle("is-urgent", dealLeft <= 10);
       box.classList.remove("is-closed");
     } else {
-      box.innerHTML = '⏳ 마감 임박 · 지금 선택 시 할인 적용';
+      box.innerHTML = '⏳ 출시기념 특가 마감 임박 · 지금 선택 시 적용';
       box.classList.remove("is-urgent");
       box.classList.add("is-closed");
     }
@@ -1475,7 +1484,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
   function setLoading(on) {
     $("loading-box").classList.toggle("hidden", !on);
     $("btn-report").disabled = on;
-    $("btn-report").textContent = on ? "이야기 짓는 중..." : "정미년 이야기 받아 보기";
+    $("btn-report").textContent = on ? "이야기 짓는 중..." : payLabel();
     if (on) {
       $("loading-elapsed").textContent = "0";
       let sec = 0;
@@ -1599,7 +1608,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
 
   function renderReport(html, payload, apiKeywords) {
     $("report-title").textContent = payload.label + "의 정미년 이야기";
-    $("report-meta").textContent = (pack ? "복채 500원 + 문답 " + pack + "회" : "복채 500원 · 맛보기 문답 1회") + " · " + payload.chart;
+    $("report-meta").textContent = packLabel() + " · " + payload.chart;
     $("card-cap").textContent = payload.name;
     $("card-inline").classList.toggle("hidden", pack !== 10);
 
@@ -1767,7 +1776,9 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     const spent = chatLeft <= 0;
     $("chat-left").textContent = String(Math.max(chatLeft, 0));
     $("chat-total").textContent = String(chatTotal);
-    $("chat-tier-label").textContent = pack ? "복채 500원 + 문답 " + pack + "회" : "복채 500원";
+    $("chat-tier-label").textContent = packLabel();
+    $("chat-remain").classList.toggle("hidden", pack === 0);
+    $("chat-nocount").classList.toggle("hidden", pack !== 0);
     $("chat-input").disabled = spent;
     $("chat-send").disabled = spent || chatBusy;
     $("chat-limit").classList.toggle("hidden", !spent);
@@ -1775,7 +1786,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
 
   function updateReportMeta() {
     if (!chatCtx) return;
-    $("report-meta").textContent = (pack ? "복채 500원 + 문답 " + pack + "회" : "복채 500원 · 맛보기 문답 1회") + " · " + chatCtx.chart;
+    $("report-meta").textContent = packLabel() + " · " + chatCtx.chart;
   }
 
   function renderChips() {
@@ -1793,16 +1804,16 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
 
   function resetChat(payload) {
     chatCtx = payload;
-    chatLeft = BASE_QUESTIONS + (pack ? PACKS[pack].questions : 0);
+    chatLeft = packInfo().questions;
     chatTotal = chatLeft;
     chatBusy = false;
     chatHistory = [];
     $("chat-log").innerHTML = "";
     $("chat-input").value = "";
     const hello = "허허, 어서 오게" + (payload.name && payload.name !== "손님" ? ", " + payload.name : "") + ". 청월당 늙은이일세. " + payload.chart + " 원국은 위에서 봤지? 여기선 한자나 겁주는 말 없이, 궁금한 것 하나를 손주한테 말하듯 풀어 주네."
-      + (pack
-        ? " 문답 " + pack + "회를 보탰으니 모두 " + chatLeft + "번 물어볼 수 있네."
-        : " 맛보기로 한 번 물어볼 수 있네. 더 궁금하면 위에서 복채를 조금 보태면 되고.")
+      + (pack === 0
+        ? " 이번엔 간략풀이로, 원국 한 장에 정미년 이야기까지 받은 걸세. 더 궁금한 게 있으면 위에서 문답 5회·10회를 고르면 되네."
+        : " 이번엔 간략풀이에 " + packInfo().name + "까지 받았으니 " + chatLeft + "번까지 물어볼 수 있네.")
       + " 사주에 안 나오는 고민도 괜찮으니 편하게 말해 보게.";
     addMsg("assistant", replyToHtml(hello));
     renderChips();
@@ -1813,13 +1824,15 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     const info = PACKS[n];
     if (!info) return;
     pack = n;
-    chatLeft += info.questions;
-    chatTotal += info.questions;
+    chatLeft = info.questions;
+    chatTotal = info.questions;
     renderPackState();
     updateReportMeta();
     $("card-inline").classList.toggle("hidden", pack !== 10);
     if (chatCtx) {
-      addSystem("문답 " + n + "회를 보탰네 · 남은 문답 " + chatLeft + "회 (회당 " + money(info.per) + ")");
+      addSystem(pack === 0
+        ? "간략풀이(" + money(info.price) + ")로 바꿨네 · 추가 문답 없음"
+        : info.name + " 패키지로 바꿨네 · " + money(info.price) + " · 남은 문답 " + chatLeft + "회");
     }
     updateChatMeta();
   }
