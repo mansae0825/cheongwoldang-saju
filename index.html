@@ -384,25 +384,31 @@
   .summary-box strong { color: var(--ink); font-weight: 700; }
 
   /* 복채 */
-  .ledger { margin-top: 18px; }
+  .ledger { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
   .tier {
     display: block;
     position: relative;
-    padding: 18px 0;
-    border-top: 1px solid var(--line-2);
+    padding: 17px 16px 18px;
+    border: 1px solid #C8BEAC;
     border-radius: 0;
-    background: transparent;
-    box-shadow: none;
+    background: #FBF7EE;
+    box-shadow: 2px 2px 0 rgba(28, 25, 23, 0.05);
     cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
   }
-  .ledger .tier:last-child { border-bottom: 1px solid var(--line-2); }
   .tier.locked { cursor: default; }
-  .tier.selected { background: transparent; }
+  .tier:not(.locked):not(.selected):hover { background: #F6EFE2; border-color: var(--ink-3); }
+  .tier.selected {
+    padding: 16px 15px 17px;
+    background: #E3DAC8;
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 rgba(28, 25, 23, 0.16);
+  }
   .tier.selected::after {
     content: "定";
     position: absolute;
-    top: 16px;
-    right: 2px;
+    top: 12px;
+    right: 12px;
     width: 28px;
     height: 28px;
     display: grid;
@@ -415,7 +421,11 @@
     transform: rotate(-7deg);
     opacity: 0.92;
   }
-  .tier-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-right: 36px; }
+  .tier-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-right: 40px; }
+  .tier.selected .tier-name { color: var(--ink); }
+  .tier.selected .tier-per { color: #544737; }
+  .tier.selected .tier-note { color: var(--seal-2); }
+  .tier.selected .tier ul { color: #443A2E; }
   .tier-badge, .hot-badge {
     display: inline-block;
     margin-bottom: 8px;
@@ -431,6 +441,33 @@
     line-height: 1.6;
   }
   .hot-badge { background: var(--seal); border-color: var(--seal); color: #F8F2E7; }
+  .tier-flags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .tier-flags .tier-badge, .tier-flags .hot-badge { margin-bottom: 0; }
+  .deal-timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 1px 7px;
+    border: 1px solid rgba(185, 28, 28, 0.55);
+    background: #FBEEE7;
+    color: var(--seal);
+    font-family: "Hahmlet", serif;
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+    line-height: 1.65;
+    white-space: nowrap;
+  }
+  .deal-timer .dt-clock {
+    font-weight: 800;
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+  .deal-timer.is-urgent { animation: dealBlink 1s steps(1, end) infinite; }
+  .deal-timer.is-closed { background: var(--seal); border-color: var(--seal); color: #F8F2E7; font-weight: 600; }
+  .tier.selected .deal-timer { background: #F7E9E1; border-color: var(--seal-2); }
+  .tier.selected .deal-timer.is-closed { background: var(--seal-2); border-color: var(--seal-2); color: #F8F2E7; }
+  @keyframes dealBlink { 50% { opacity: 0.45; } }
   .tier-name { font-family: "Song Myung", serif; font-size: 19px; color: var(--ink); line-height: 1.4; }
   .tier-note { font-family: "Hahmlet", serif; font-size: 11px; letter-spacing: 0.1em; color: var(--seal); margin-left: 10px; }
   .tier-price { font-family: "Song Myung", serif; font-size: 19px; color: var(--seal); white-space: nowrap; }
@@ -1090,7 +1127,10 @@
       </div>
 
       <div class="tier" id="pack-10">
-        <span class="hot-badge">반값</span>
+        <div class="tier-flags">
+          <span class="hot-badge">반값</span>
+          <span class="deal-timer" id="deal-timer" role="timer" aria-live="off">⏳ 1분 한정 반값 · <strong class="dt-clock" id="deal-clock">01:00</strong></span>
+        </div>
         <div class="tier-head">
           <div class="tier-name">문답 10회<span class="tier-note">가장 많이들 하네</span></div>
           <div class="tier-price">복채 2,500원</div>
@@ -1314,6 +1354,41 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
   $("pack-10").onclick = () => selectPack(10);
   renderPackState();
 
+  /* 복채 10회 칸 · 1분 한정 반값 카운트다운 (복채 구역이 열릴 때 01:00부터) */
+  const DEAL_SECONDS = 60;
+  let dealLeft = DEAL_SECONDS, dealTick = null, dealStarted = false;
+  function dealMMSS(n) {
+    return String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0");
+  }
+  function renderDeal() {
+    const box = $("deal-timer");
+    if (!box) return;
+    if (dealLeft > 0) {
+      box.innerHTML = '⏳ 1분 한정 반값 · <strong class="dt-clock" id="deal-clock">' + dealMMSS(dealLeft) + '</strong>';
+      box.classList.toggle("is-urgent", dealLeft <= 10);
+      box.classList.remove("is-closed");
+    } else {
+      box.innerHTML = '⏳ 마감 임박 · 지금 선택 시 할인 적용';
+      box.classList.remove("is-urgent");
+      box.classList.add("is-closed");
+    }
+  }
+  function startDeal() {
+    if (dealStarted) return;
+    dealStarted = true;
+    dealLeft = DEAL_SECONDS;
+    renderDeal();
+    dealTick = setInterval(() => {
+      if (dealLeft > 0) { dealLeft -= 1; renderDeal(); }
+      if (dealLeft <= 0) { clearInterval(dealTick); dealTick = null; }
+    }, 1000);
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(entries => {
+      if (entries.some(en => en.isIntersecting) && !$("sec-pricing").classList.contains("hidden")) startDeal();
+    }, { threshold: 0.2 }).observe($("sec-pricing"));
+  }
+
   $("btn-calc").onclick = () => {
     const typed = ($("inp-name").value || "").trim();
     const name = typed || "손님";
@@ -1366,6 +1441,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
 
     $("sec-chart").classList.remove("hidden");
     $("sec-pricing").classList.remove("hidden");
+    startDeal();
     $("sec-chart").scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
