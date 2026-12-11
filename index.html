@@ -13,8 +13,7 @@
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dongle:wght@700&family=Gowun+Dodum&family=Hahmlet:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #FFFBF2;
@@ -43,7 +42,7 @@
     padding: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Gowun Dodum", -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.55;
     overflow-x: hidden;
   }
@@ -102,15 +101,15 @@
       border-radius: 0 0 22px 22px;
     }
     .hero-bg { background-position: 50% 50%; }
-    .hero h1 { font-size: 28px; }
+    .hero h1 { font-size: 44px; }
   }
   .hero h1 {
-    margin: 0 0 10px;
-    font-family: "Hahmlet", serif;
-    font-size: clamp(23px, 6.6vw, 28px);
+    margin: 0 0 6px;
+    font-family: "Dongle", "Gowun Dodum", sans-serif;
+    font-size: clamp(34px, 7.5vw, 44px);
     font-weight: 700;
-    line-height: 1.34;
-    letter-spacing: -0.025em;
+    line-height: 1.14;
+    letter-spacing: -0.01em;
     color: #241E16;
     text-shadow: 0 0 16px rgba(255, 251, 242, 0.8);
   }
@@ -144,10 +143,11 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: 0 0 10px;
-    font-family: "Hahmlet", serif;
-    font-size: 16px;
+    margin: 0 0 6px;
+    font-family: "Dongle", "Gowun Dodum", sans-serif;
+    font-size: 21px;
     font-weight: 700;
+    line-height: 1.1;
     color: var(--gold-bright);
   }
   .value-kicker::before {
@@ -196,11 +196,11 @@
   .kw-body { min-width: 0; }
   .kw-body strong {
     display: block;
-    font-family: "Hahmlet", serif;
-    font-size: 21px;
+    font-family: "Dongle", "Gowun Dodum", sans-serif;
+    font-size: 30px;
     font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
+    line-height: 1.12;
+    letter-spacing: -0.005em;
     color: var(--text);
   }
   .kw-body strong em { font-style: normal; color: #D97706; }
@@ -260,11 +260,12 @@
     border: 1px solid rgba(217, 119, 6, 0.16);
   }
   .why-title {
-    margin: 0 0 7px;
-    font-family: "Hahmlet", serif;
-    font-size: 14.5px;
+    margin: 0 0 4px;
+    font-family: "Dongle", "Gowun Dodum", sans-serif;
+    font-size: 19px;
     font-weight: 700;
-    letter-spacing: -0.01em;
+    line-height: 1.15;
+    letter-spacing: 0;
     color: var(--gold-bright);
   }
   .why-body {
@@ -283,12 +284,13 @@
     display: flex;
     align-items: center;
     gap: 7px;
-    margin: 0 0 8px;
-    font-family: "Hahmlet", serif;
-    font-size: 14.5px;
+    margin: 0 0 6px;
+    font-family: "Dongle", "Gowun Dodum", sans-serif;
+    font-size: 19px;
     font-weight: 700;
+    line-height: 1.15;
     color: var(--gold-bright);
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
   }
   .pv-chat {
     border-radius: 18px;
@@ -383,9 +385,10 @@
   }
   .sec-title {
     margin: 0;
-    font-family: "Hahmlet", serif;
-    font-size: 17px;
+    font-family: "Dongle", "Gowun Dodum", sans-serif;
+    font-size: 26px;
     font-weight: 700;
+    line-height: 1.1;
     color: var(--gold-bright);
   }
   .sec-sub { font-size: 12px; color: var(--text-muted); }
@@ -548,7 +551,7 @@
     margin-bottom: 6px;
   }
   .tier-badge.lite { background: #FFF3DC; color: #8A5A0B; }
-  .tier-name { font-family: "Hahmlet", serif; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .tier-name { font-family: "Dongle", "Gowun Dodum", sans-serif; font-size: 23px; font-weight: 700; line-height: 1.1; margin-bottom: 2px; }
   .tier-price { font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 700; color: var(--gold-bright); margin-bottom: 8px; }
   .tier-price span { font-size: 12px; color: var(--text-dim); text-decoration: line-through; margin-left: 6px; font-weight: 400; }
   .tier ul { margin: 0; padding-left: 16px; font-size: 12.5px; color: var(--text-muted); }
@@ -648,7 +651,7 @@
   .bubble.assistant p { margin: 0 0 11px; }
   .bubble.assistant p:last-child { margin-bottom: 0; }
   .bubble.assistant strong { color: var(--gold-bright); }
-  .bubble.assistant h3 { margin: 14px 0 8px; font-family: "Hahmlet", serif; font-size: 15.5px; color: var(--gold-bright); }
+  .bubble.assistant h3 { margin: 16px 0 6px; font-family: "Dongle", "Gowun Dodum", sans-serif; font-size: 21px; font-weight: 700; line-height: 1.15; color: var(--gold-bright); }
   .bubble.assistant h3:first-child { margin-top: 0; }
   .bubble.assistant ul { margin: 0 0 11px; padding-left: 17px; font-size: 15.5px; line-height: 1.75; }
   .bubble.assistant li { margin-bottom: 4px; }
@@ -824,9 +827,10 @@
   }
   .report-body { font-size: 15.5px; line-height: 1.75; color: var(--text); word-break: keep-all; }
   .report-body h3 {
-    margin: 24px 0 10px;
-    font-family: "Hahmlet", serif;
-    font-size: 17px;
+    margin: 26px 0 8px;
+    font-family: "Dongle", "Gowun Dodum", sans-serif;
+    font-size: 24px;
+    line-height: 1.15;
     font-weight: 700;
     color: var(--gold-bright);
   }
@@ -896,7 +900,7 @@
         <span class="kw-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="8.2"/>
-            <text x="12" y="15.3" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Pretendard, sans-serif" fill="currentColor" stroke="none">₩</text>
+            <text x="12" y="15.3" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Gowun Dodum, sans-serif" fill="currentColor" stroke="none">₩</text>
           </svg>
         </span>
         <div class="kw-body"><strong><em>단돈 500원</em></strong><span>부담 없이 500원으로 시작하고, 더 궁금할 때만 가볍게 물어보세요</span></div>
