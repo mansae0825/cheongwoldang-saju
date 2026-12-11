@@ -47,7 +47,7 @@
     letter-spacing: -0.003em;
     overflow-x: hidden;
   }
-  body { padding-bottom: 40px; }
+  body { padding-bottom: 96px; }
 
   /* 한지 결: 아주 옅은 섬유 질감 */
   .grain {
@@ -558,14 +558,104 @@
   .report-body th { background: rgba(28, 25, 23, 0.04); color: var(--ink); font-weight: 700; }
   .report-note { margin: 20px 0 0; font-size: 11.5px; line-height: 1.8; color: var(--ink-3); word-break: keep-all; }
 
+  /* 오늘 눈에 밟히는 핵심 키워드 */
+  #report-keywords {
+    position: relative;
+    margin: 16px 0 22px;
+    padding: 16px 14px 14px;
+    background: #FAF7F0;
+    border: 1.5px solid var(--ink);
+  }
+  #report-keywords::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid var(--line-2);
+    pointer-events: none;
+  }
+  .kw-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "Song Myung", serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .kw-seal {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    background: var(--seal);
+    color: #F8F2E7;
+    font-family: "Hahmlet", serif;
+    font-size: 12px;
+    transform: rotate(-3deg);
+  }
+  .kw-sub { display: block; margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; color: var(--ink-3); }
+  .kw-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 9px; }
+  .kw-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--line-2);
+  }
+  .kw-item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .kw-tag {
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    color: #F6F1E6;
+    font-family: "Hahmlet", serif;
+    font-size: 12px;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .kw-item:nth-child(2) .kw-tag, .kw-item:nth-child(4) .kw-tag { background: var(--seal); border-color: var(--seal); }
+  .kw-hook { flex: 1 1 160px; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); word-break: keep-all; }
+
   .card-inline { margin: 0 0 24px; padding: 6px; border: 1.5px solid var(--ink); border-radius: 0; background: transparent; }
   .card-inline .card-face { padding: 20px 16px 18px; border: 1px solid var(--line-2); text-align: center; }
   .card-top { display: block; font-family: "Hahmlet", serif; font-size: 10.5px; letter-spacing: 0.3em; color: var(--ink-3); }
   #card-cap { display: block; margin: 8px 0 12px; font-family: "Song Myung", serif; font-size: 22px; color: var(--ink); line-height: 1.4; }
   .card-seal { display: inline-grid; place-items: center; width: 27px; height: 27px; background: var(--seal); color: #F8F2E7; font-family: "Hahmlet", serif; font-size: 11px; }
 
-  /* 문답 */
-  .chat-panel { margin-top: 38px; padding-top: 24px; border-top: 1px solid var(--ink); }
+  /* 문답 — 본문과 확실히 갈리는 액자 */
+  .chat-panel {
+    position: relative;
+    margin: 34px 0 0;
+    padding: 18px 14px 16px;
+    background: #FAF7F0;
+    border: 2px solid var(--ink);
+    box-shadow: 6px 6px 0 rgba(28, 25, 23, 0.10);
+  }
+  .chat-panel::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid var(--line-2);
+    pointer-events: none;
+  }
+  .chat-panel::after {
+    content: "問答";
+    position: absolute;
+    top: -13px;
+    right: 14px;
+    padding: 2px 9px;
+    background: var(--seal);
+    color: #F8F2E7;
+    font-family: "Hahmlet", serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    line-height: 1.7;
+  }
+  .chat-panel > * { position: relative; }
   .chat-head { display: flex; align-items: center; gap: 12px; }
   .chat-avatar { flex: 0 0 auto; width: 44px; height: 44px; overflow: hidden; border: 1px solid var(--line-2); border-radius: 0; background: var(--hanji-deep); }
   .chat-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -592,45 +682,60 @@
   #chat-log {
     display: flex;
     flex-direction: column;
-    max-height: 520px;
+    gap: 10px;
+    max-height: 540px;
     overflow-y: auto;
-    padding: 2px 0;
-    border-top: 1px solid var(--line-2);
-    border-bottom: 1px solid var(--line-2);
+    margin-top: 14px;
+    padding: 14px 2px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    background: #FAF7F0;
     scroll-behavior: smooth;
   }
   #chat-log, .chat-report { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
   #chat-log::-webkit-scrollbar, .chat-report::-webkit-scrollbar { width: 5px; }
   #chat-log::-webkit-scrollbar-thumb, .chat-report::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 0; }
 
-  .msg { display: block; padding: 15px 0; border-bottom: 1px dotted var(--line-2); }
-  .msg:last-child { border-bottom: 0; }
+  .msg { display: block; padding: 0; border: 0; }
+  .msg.user { text-align: right; }
   .msg-avatar { display: none; }
   .bubble {
-    max-width: none;
-    padding: 0;
-    border: 0;
+    max-width: 100%;
+    padding: 12px 13px 13px;
     border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    font-size: 15.5px;
-    line-height: 1.9;
+    font-size: 15px;
+    line-height: 1.85;
     word-break: keep-all;
+    text-align: left;
     color: var(--ink-2);
   }
   .bubble::before {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 7px;
     font-weight: 400;
     font-family: "Song Myung", serif;
-    font-size: 10.5px;
+    font-size: 10px;
     letter-spacing: 0.18em;
-    color: var(--seal);
   }
-  .bubble.user { text-align: right; color: var(--ink); font-weight: 700; }
-  .bubble.user::before { content: "문 · 손님"; }
-  .bubble.assistant::before { content: "답 · 도사"; }
-  .bubble.assistant p { margin: 0 0 11px; }
+  .bubble.assistant {
+    background: #FFFFFF;
+    border: 1px solid var(--ink);
+    border-left: 4px solid var(--seal);
+    box-shadow: 3px 3px 0 rgba(28, 25, 23, 0.07);
+  }
+  .bubble.assistant::before { content: "답 · 도사"; color: var(--seal); }
+  .bubble.user {
+    display: inline-block;
+    max-width: 88%;
+    background: var(--ink);
+    border: 1px solid #000;
+    border-right: 4px solid var(--seal-2);
+    color: #F6F1E6;
+    font-weight: 400;
+    box-shadow: 3px 3px 0 rgba(28, 25, 23, 0.14);
+  }
+  .bubble.user::before { content: "문 · 손님"; color: rgba(246, 241, 230, 0.72); }
+  .bubble.assistant p { margin: 0 0 10px; }
   .bubble.assistant p:last-child { margin-bottom: 0; }
   .bubble.assistant strong { color: var(--ink); font-weight: 700; }
   .bubble.assistant h3 {
@@ -769,6 +874,67 @@
   }
   .foot .foot-brand { font-family: "Song Myung", serif; font-size: 13px; letter-spacing: 0.1em; color: var(--ink-2); }
 
+  /* 상시 노출 · 도사에게 바로 묻기 */
+  .fab-ask {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 52px;
+    padding: 8px 15px 8px 9px;
+    border: 1px solid #000;
+    border-radius: 0;
+    background: var(--ink);
+    color: #F6F1E6;
+    font-family: "Song Myung", serif;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(28, 25, 23, 0.30), inset 0 -3px 0 var(--seal);
+  }
+  .fab-ask:active { transform: translateY(1px); }
+  .fab-mark {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    background: var(--seal);
+    color: #F8F2E7;
+    font-family: "Hahmlet", serif;
+    font-size: 16px;
+    line-height: 1;
+    transform: rotate(-3deg);
+  }
+  .fab-label { white-space: nowrap; }
+
+  .cw-toast {
+    position: fixed;
+    right: 16px;
+    bottom: 84px;
+    z-index: 91;
+    max-width: calc(100vw - 32px);
+    padding: 11px 13px;
+    background: #FFFDF8;
+    border: 1px solid var(--ink);
+    border-left: 4px solid var(--seal);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.6;
+    box-shadow: 4px 4px 0 rgba(28, 25, 23, 0.12);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    pointer-events: none;
+  }
+  .cw-toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 380px) {
+    .fab-ask { right: 12px; bottom: 16px; padding-right: 12px; font-size: 13px; }
+  }
+
   .hidden { display: none; }
 
   @media (max-width: 380px) {
@@ -835,7 +1001,7 @@
     <p class="fine">※ 실제로는 적어 준 생년월일시에 맞춰, 그 사람 사주 원국을 놓고 답하네.</p>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="sec-form">
     <div class="rule"></div>
     <div class="sec-head">
       <span class="sec-seal" aria-hidden="true">記</span>
@@ -981,6 +1147,12 @@
       <span class="sec-sub" id="report-meta"></span>
     </div>
 
+    <div class="report-keywords hidden" id="report-keywords">
+      <div class="kw-head"><span class="kw-seal" aria-hidden="true">要</span><span>오늘 눈에 밟히는 핵심 키워드</span></div>
+      <span class="kw-sub">2027 정미년, 이 사주에서 먼저 짚이는 자리일세</span>
+      <ul class="kw-list" id="kw-list"></ul>
+    </div>
+
     <div class="card-inline hidden" id="card-inline">
       <div class="card-face">
         <span class="card-top">2027 丁未 · 運命</span>
@@ -1029,6 +1201,12 @@
   적어 준 사주는 이 자리에서 이야기를 짓는 데만 쓰고, 페이지를 닫으면 남기지 않네.<br>
   본 콘텐츠는 참고용이며, 의료·법률·투자 판단의 근거로 쓰지 말게.
 </footer>
+
+<button type="button" class="fab-ask" id="fab-ask" aria-label="도사에게 바로 묻기">
+  <span class="fab-mark" aria-hidden="true">問</span>
+  <span class="fab-label">도사에게 바로 묻기</span>
+</button>
+<div class="cw-toast" id="cw-toast" role="status" aria-live="polite"></div>
 
 <script>
 // 청월당 AI 사주 · 실시간 리포트 API (Google Apps Script 웹 앱)
@@ -1095,7 +1273,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     9: "직관과 센스가 뛰어나 조용히 정보를 모았다가 타이밍에 한 수를 두는 전략가입니다."
   };
 
-  let gender = "M", pack = null, lastChart = null, lastElements = "", lastMeta = null;
+  let gender = "M", pack = null, lastChart = null, lastElements = "", lastMeta = null, lastStats = null;
   const $ = id => document.getElementById(id);
 
   // 복채 500원 기본 + 문답 충전
@@ -1172,6 +1350,14 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
 
     lastElements = ["목","화","토","금","수"].map(el => `${el}${counts[el]}`).join(" ");
     const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+    lastStats = {
+      dayIdx: res.day.s,
+      dayStem: STEMS[res.day.s],
+      dayEl: STEM_EL[res.day.s],
+      strongest: sorted[0][0],
+      weakest: sorted[sorted.length-1][0],
+      counts: counts
+    };
     $("free-summary").innerHTML = `<strong>${STEMS[res.day.s]}(${STEM_EL[res.day.s]}) 일간</strong> · 기운이 센 쪽 <strong>${sorted[0][0]}</strong> / 모자란 쪽 <strong>${sorted[sorted.length-1][0]}</strong><br>${TRAITS[res.day.s]}`;
 
     $("sec-chart").classList.remove("hidden");
@@ -1233,15 +1419,114 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     return /<\/(p|ul|ol|li|div|h3|h4|table|blockquote)>\s*$/i.test(String(html || "").trim());
   }
 
-  function renderReport(html, payload) {
+  /* ── 오늘 눈에 밟히는 핵심 키워드 ─────────────────────────────── */
+  const KW_POS_HOOK = [
+    "2027년에 이 자리에서 돈이 새거나 붙는다네",
+    "판이 뒤집히는 달, 그때 뭘 하고 있느냐일세",
+    "어려울 때 손 내미는 사람, 그 자리가 어디인지 보게",
+    "이 기질 하나로 남들보다 반 발짝 앞서거나 늦는다네"
+  ];
+  const EL_STRONG_TAG = { 목: "#판키우는기질", 화: "#불붙는한해", 토: "#버티는힘", 금: "#칼같은판단", 수: "#흐르는생각" };
+  const EL_STRONG_HOOK = {
+    목: "하고 싶은 게 많아 판부터 벌이는 기질, 2027년엔 약이 될까 독이 될까",
+    화: "식지 않는 열정이 사람은 끌어모으되 체력을 먼저 태우는 이유",
+    토: "쉽게 안 흔들리는 중심, 그 무게가 때로 발목을 잡는 자리",
+    금: "칼처럼 정확한 판단이 사람 사이를 서늘하게 만드는 순간",
+    수: "생각이 물처럼 흘러 판단이 늦어지는 그 지점"
+  };
+  const EL_WEAK_TAG = { 목: "#못다한마무리", 화: "#식는열정", 토: "#새는돈그릇", 금: "#끊는힘부족", 수: "#느린감각" };
+  const EL_WEAK_HOOK = {
+    목: "벌여 놓고 끝맺지 못하는 건 딱 하나가 비어서일세",
+    화: "마음은 있는데 열이 안 붙는 달이 오고 있네",
+    토: "돈은 들어오는데 그릇이 얇아 새는 자리를 보게",
+    금: "마무리가 늘 아쉬운 건 끊는 힘이 모자라서라네",
+    수: "남들보다 감이 느린 게 아니라 흐름을 기다리는 중일세"
+  };
+  const STEM_HOOK = [
+    "한번 정하면 끝까지 가는 고집, 그게 복이 되는 해일세",
+    "눈치 빠른 사람이 손해 보는 자리, 2027년엔 뒤집히네",
+    "밝은 사람이 혼자 삭이는 밤이 있다네",
+    "조용히 파고드는 사람이 마지막에 웃는다네",
+    "무거운 중심을 가진 사람이 흔들리는 해를 버티는 법",
+    "실속 챙기는 사람이 딱 하나 놓치는 것",
+    "결단 빠른 사람이 사람에게 상처 주는 자리",
+    "완벽을 좇다 때를 놓치는 사람의 2027년",
+    "생각이 많아 결정을 미루는 그 지점",
+    "조용히 다 알고 있는 속내를 들킬 때"
+  ];
+
+  // ① 응답의 keywords 배열 ② 본문의 [KEYWORDS: a|b|c] ③ 원국에서 계산한 폴백
+  function extractKeywords(html) {
+    const out = { tags: [], html: String(html || "") };
+    const m = /\[KEYWORDS?:([^\]]*)\]/i.exec(out.html);
+    if (m) {
+      out.tags = String(m[1]).split("|")
+        .map(s => s.trim().replace(/^#+/, "").replace(/\s+/g, ""))
+        .filter(Boolean).slice(0, 4);
+    }
+    out.html = out.html.replace(/\[KEYWORDS?:[^\]]*\]/gi, "");
+    return out;
+  }
+
+  function stripKeywordLines(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n => {
+      if (/\[KEYWORDS?:/i.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/\[KEYWORDS?:[^\]]*\]/gi, "").trim();
+    });
+    root.querySelectorAll("p, li, div, h3, h4").forEach(el => {
+      if (!el.textContent.trim() && !el.querySelector("img, br")) el.remove();
+    });
+  }
+
+  function fallbackKeywords(st) {
+    const s = st || { dayIdx: 8, dayStem: "임", dayEl: "수", strongest: "수", weakest: "금" };
+    return [
+      { tag: EL_STRONG_TAG[s.strongest] || "#타고난기질", hook: EL_STRONG_HOOK[s.strongest] || KW_POS_HOOK[0] },
+      { tag: EL_WEAK_TAG[s.weakest] || "#모자란기운", hook: EL_WEAK_HOOK[s.weakest] || KW_POS_HOOK[3] },
+      { tag: "#정미년변동수", hook: "2027 정미년, 일이 터지는 달과 조심할 달이 갈린다네" },
+      { tag: "#" + s.dayStem + s.dayEl + "일간의비밀", hook: STEM_HOOK[s.dayIdx] || KW_POS_HOOK[3] }
+    ];
+  }
+
+  function toKeywordItems(tags) {
+    return tags.map((t, i) => {
+      const tag = String(t).trim();
+      return { tag: "#" + tag.replace(/^#+/, ""), hook: KW_POS_HOOK[i] || KW_POS_HOOK[KW_POS_HOOK.length - 1] };
+    }).filter(it => it.tag !== "#");
+  }
+
+  function renderKeywords(items) {
+    const box = $("report-keywords");
+    const list = $("kw-list");
+    list.innerHTML = "";
+    (items || []).slice(0, 4).forEach(it => {
+      const li = document.createElement("li");
+      li.className = "kw-item";
+      const tag = document.createElement("span");
+      tag.className = "kw-tag";
+      tag.textContent = it.tag;
+      const hook = document.createElement("span");
+      hook.className = "kw-hook";
+      hook.textContent = it.hook;
+      li.appendChild(tag);
+      li.appendChild(hook);
+      list.appendChild(li);
+    });
+    box.classList.toggle("hidden", !list.children.length);
+  }
+
+  function renderReport(html, payload, apiKeywords) {
     $("report-title").textContent = payload.label + "의 정미년 이야기";
     $("report-meta").textContent = (pack ? "복채 500원 + 문답 " + pack + "회" : "복채 500원 · 맛보기 문답 1회") + " · " + payload.chart;
     $("card-cap").textContent = payload.name;
     $("card-inline").classList.toggle("hidden", pack !== 10);
 
-    // AI 리포트의 번호 매긴 소제목·머리 기호를 걷어내 한지 인쇄물처럼 정리합니다
+    // AI 리포트의 키워드 줄·번호 소제목·머리 기호를 걷어내 한지 인쇄물처럼 정리합니다
+    const parsed = extractKeywords(html);
     const box = document.createElement("div");
-    box.innerHTML = sanitizeHtml(html);
+    box.innerHTML = sanitizeHtml(parsed.html);
     box.querySelectorAll("h2, h3, h4").forEach(h => {
       if (h.firstChild && h.firstChild.nodeType === 3) {
         h.firstChild.textContent = h.firstChild.textContent.replace(/^\s*[■□▶▷●○◆◇·•\-–—]*\s*\d+\s*[.)]\s*/, "").replace(/^\s*[■□▶▷●○◆◇·•\-–—]+\s*/, "");
@@ -1254,6 +1539,13 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     });
 
     $("report-body").innerHTML = box.innerHTML;
+
+    // 핵심 키워드: 응답 배열 → 본문 태그 → 원국 계산 폴백 순서로 반드시 띄웁니다
+    let kw = [];
+    if (Array.isArray(apiKeywords) && apiKeywords.length) kw = toKeywordItems(apiKeywords);
+    else if (parsed.tags.length) kw = toKeywordItems(parsed.tags);
+    if (!kw.length) kw = fallbackKeywords(lastStats);
+    renderKeywords(kw);
     $("sec-report").classList.remove("hidden");
     resetChat(payload);
     $("sec-report").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1304,7 +1596,7 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
         $("err-box").classList.remove("hidden");
         return;
       }
-      renderReport(data.html, payload);
+      renderReport(data.html, payload, data.keywords);
     } catch (err) {
       showError(err && err.message ? err.message : String(err));
     } finally {
@@ -1426,11 +1718,11 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     chatHistory = [];
     $("chat-log").innerHTML = "";
     $("chat-input").value = "";
-    const hello = "허허, 어서 오게, " + payload.label + ". 청월당 노인일세. " + payload.chart + " 원국은 위에서 봤지? 여기선 한자나 겁주는 말 없이, 궁금한 걸 하나씩 풀어 줄 테니 편하게 물어보게."
+    const hello = "허허, 어서 오게" + (payload.name && payload.name !== "손님" ? ", " + payload.name : "") + ". 청월당 늙은이일세. " + payload.chart + " 원국은 위에서 봤지? 여기선 한자나 겁주는 말 없이, 궁금한 것 하나를 손주한테 말하듯 풀어 주네."
       + (pack
         ? " 문답 " + pack + "회를 보탰으니 모두 " + chatLeft + "번 물어볼 수 있네."
-        : " 맛보기로 한 번 물어볼 수 있네. 더 궁금하면 위에서 복채를 보태면 되고.")
-      + " 사주에 안 나오는 고민도 괜찮으니 말해 보게.";
+        : " 맛보기로 한 번 물어볼 수 있네. 더 궁금하면 위에서 복채를 조금 보태면 되고.")
+      + " 사주에 안 나오는 고민도 괜찮으니 편하게 말해 보게.";
     addMsg("assistant", replyToHtml(hello));
     renderChips();
     updateChatMeta();
@@ -1518,6 +1810,34 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
       scrollChat();
     }
   }
+
+  /* ── 상시 노출 · 도사에게 바로 묻기 ───────────────────────────── */
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $("cw-toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
+  }
+
+  $("fab-ask").onclick = () => {
+    const report = $("sec-report");
+    if (!report.classList.contains("hidden")) {
+      $("sec-chat").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => {
+        const input = $("chat-input");
+        if (input && !input.disabled) input.focus({ preventScroll: true });
+      }, 420);
+      return;
+    }
+    $("sec-form").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => {
+      const name = $("inp-name");
+      if (name) name.focus({ preventScroll: true });
+    }, 420);
+    showToast("먼저 생년월일을 적어주면 바로 도사에게 물을 수 있네.");
+  };
 
   $("chat-send").onclick = () => askDosa($("chat-input").value);
   $("chat-input").addEventListener("keydown", e => {
