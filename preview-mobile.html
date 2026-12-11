@@ -10,6 +10,9 @@
 </style>
 </head>
 <body>
-<iframe id="stage" src="./index.html" scrolling="no"></iframe>
+<iframe id="stage" scrolling="no"></iframe>
+<script>
+  document.getElementById('stage').src = './index.html?t=' + Date.now();
+</script>
 </body>
 </html>
