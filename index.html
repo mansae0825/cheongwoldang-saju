@@ -27,6 +27,8 @@
     --line-2: #BFB3A0;
     --seal: #B91C1C;
     --seal-2: #8E1414;
+    --seal-strong: #A63428;
+    --seal-deep: #7E1F1A;
     --wood: #3B4A3A;
     --fire: #8A3A2E;
     --earth: #6B5326;
@@ -667,59 +669,71 @@
   #card-cap { display: block; margin: 8px 0 12px; font-family: "Song Myung", serif; font-size: 22px; color: var(--ink); line-height: 1.4; }
   .card-seal { display: inline-grid; place-items: center; width: 27px; height: 27px; background: var(--seal); color: #F8F2E7; font-family: "Hahmlet", serif; font-size: 11px; }
 
-  /* 문답 — 본문과 확실히 갈리는 액자 */
+  /* 문답 — 본문과 확실히 갈리는 액자 (먹 머리띠 + 주홍 테두리) */
   .chat-panel {
     position: relative;
-    margin: 34px 0 0;
-    padding: 18px 14px 16px;
-    background: #FAF7F0;
+    margin: 46px 0 0;
+    padding: 0;
+    background: #FFFCF5;
     border: 2px solid var(--ink);
-    box-shadow: 6px 6px 0 rgba(28, 25, 23, 0.10);
+    box-shadow: 9px 9px 0 rgba(166, 52, 40, 0.20), 0 0 0 1px rgba(28, 25, 23, 0.08);
     scroll-margin-top: 18px;
-  }
-  .chat-panel::before {
-    content: "";
-    position: absolute;
-    inset: 5px;
-    border: 1px solid var(--line-2);
-    pointer-events: none;
   }
   .chat-panel::after {
     content: "問答";
     position: absolute;
-    top: -13px;
-    right: 14px;
-    padding: 2px 9px;
-    background: var(--seal);
-    color: #F8F2E7;
+    top: -16px;
+    right: 12px;
+    z-index: 3;
+    padding: 2px 11px;
+    background: var(--seal-strong);
+    border: 1px solid var(--ink);
+    color: #FFF3E0;
     font-family: "Hahmlet", serif;
     font-size: 11px;
     letter-spacing: 0.18em;
     line-height: 1.7;
   }
   .chat-panel > * { position: relative; }
-  .chat-head { display: flex; align-items: center; gap: 12px; }
-  .chat-avatar { flex: 0 0 auto; width: 44px; height: 44px; overflow: hidden; border: 1px solid var(--line-2); border-radius: 0; background: var(--hanji-deep); }
+  .chat-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px 13px;
+    background: var(--ink);
+    border-bottom: 3px solid var(--seal-strong);
+  }
+  .chat-avatar {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 243, 224, 0.55);
+    border-radius: 0;
+    background: #2A2521;
+    box-shadow: 0 0 0 2px rgba(166, 52, 40, 0.55);
+  }
   .chat-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .chat-who { display: flex; align-items: center; gap: 8px; font-family: "Song Myung", serif; font-size: 15px; color: var(--ink); }
-  .chat-live { padding: 1px 5px; border: 1px solid rgba(185, 28, 28, 0.4); border-radius: 0; font-family: "Hahmlet", serif; font-size: 9.5px; letter-spacing: 0.14em; color: var(--seal); }
-  .chat-sub { margin-top: 3px; font-size: 12px; color: var(--ink-3); }
-  .chat-sub strong { font-family: "Hahmlet", serif; font-size: 13px; color: var(--seal); }
+  .chat-who { display: flex; align-items: center; gap: 8px; font-family: "Song Myung", serif; font-size: 16.5px; letter-spacing: 0.02em; color: #FBF3E2; }
+  .chat-live { padding: 2px 6px; border: 1px solid rgba(255, 243, 224, 0.55); border-radius: 0; background: var(--seal-strong); font-family: "Hahmlet", serif; font-size: 9.5px; letter-spacing: 0.14em; color: #FFF3E0; }
+  .chat-sub { margin-top: 4px; font-size: 12px; color: rgba(248, 242, 231, 0.76); }
+  .chat-sub strong { font-family: "Hahmlet", serif; font-size: 13px; color: #F3C98A; }
+  .chat-body { padding: 14px 13px 16px; }
 
-  .chat-shop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 14px; }
-  .chat-shop-label { font-size: 11.5px; letter-spacing: 0.08em; color: var(--ink-3); }
+  .chat-shop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+  .chat-shop-label { font-size: 11.5px; letter-spacing: 0.08em; color: var(--seal-strong); }
   .shop-pill {
     padding: 6px 10px;
-    border: 1px solid var(--line-2);
+    border: 1px solid var(--ink);
     border-radius: 0;
-    background: transparent;
+    background: #FFFFFF;
     color: var(--ink-2);
     font-family: inherit;
     font-size: 12px;
     cursor: pointer;
   }
-  .shop-pill.hot { border-color: var(--seal); color: var(--seal); }
-  .shop-pill em { font-style: normal; font-size: 10.5px; color: var(--seal); }
+  .shop-pill.hot { border-color: var(--ink); background: var(--seal-strong); color: #FFF3E0; }
+  .shop-pill em { font-style: normal; font-size: 10.5px; color: var(--seal-strong); }
 
   #chat-log {
     display: flex;
@@ -731,7 +745,7 @@
     padding: 14px 2px;
     border-top: 1px solid var(--ink);
     border-bottom: 1px solid var(--ink);
-    background: #FAF7F0;
+    background: #F6F1E6;
     scroll-behavior: smooth;
   }
   #chat-log, .chat-report { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
@@ -818,7 +832,7 @@
     padding: 7px 10px;
     border: 1px solid var(--line-2);
     border-radius: 0;
-    background: transparent;
+    background: #FFFFFF;
     color: var(--ink-2);
     font-family: inherit;
     font-size: 12.5px;
@@ -828,36 +842,39 @@
   }
   .chip:active { background: rgba(28, 25, 23, 0.05); }
 
-  .chat-input-row { display: flex; gap: 10px; align-items: flex-end; }
+  .chat-input-row { display: flex; gap: 8px; align-items: stretch; margin-top: 12px; }
   #chat-input {
     flex: 1;
     min-width: 0;
-    height: 44px;
-    padding: 0 2px;
-    border: 0;
-    border-bottom: 1px solid var(--ink);
+    height: 46px;
+    padding: 0 12px;
+    border: 2px solid var(--ink);
     border-radius: 0;
-    background: transparent;
+    background: #FFFFFF;
     color: var(--ink);
     font-family: "Gowun Batang", serif;
     font-size: 16px;
     outline: none;
+    box-shadow: inset 2px 2px 0 rgba(28, 25, 23, 0.05);
   }
-  #chat-input:focus { border-bottom-color: var(--seal); }
+  #chat-input::placeholder { color: #9C8C78; }
+  #chat-input:focus { border-color: var(--seal-strong); box-shadow: 0 0 0 3px rgba(166, 52, 40, 0.16); }
   #chat-send {
     flex: 0 0 auto;
-    width: 64px;
-    height: 44px;
-    border: 1px solid var(--ink);
+    width: 74px;
+    height: 46px;
+    border: 2px solid var(--ink);
     border-radius: 0;
-    background: var(--ink);
-    color: #F6F1E6;
+    background: var(--seal-strong);
+    color: #FFF3E0;
     font-family: "Song Myung", serif;
-    font-size: 14px;
-    letter-spacing: 0.1em;
+    font-size: 14.5px;
+    letter-spacing: 0.08em;
     cursor: pointer;
+    box-shadow: 3px 3px 0 rgba(28, 25, 23, 0.22);
   }
-  #chat-send:disabled { opacity: 0.4; cursor: default; }
+  #chat-send:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 rgba(28, 25, 23, 0.22); }
+  #chat-send:disabled { opacity: 0.45; box-shadow: none; cursor: default; }
 
   .chat-limit {
     margin-top: 18px;
@@ -985,7 +1002,7 @@
   }
   .foot .foot-brand { font-family: "Song Myung", serif; font-size: 13px; letter-spacing: 0.1em; color: var(--ink-2); }
 
-  /* 상시 노출 · 도사에게 바로 묻기 */
+  /* 상시 노출 · 도사에게 바로 묻기 (주홍 낙관 버튼) */
   .fab-ask {
     position: fixed;
     right: 16px;
@@ -994,34 +1011,40 @@
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    min-height: 52px;
-    padding: 8px 15px 8px 9px;
-    border: 1px solid #000;
+    min-height: 54px;
+    padding: 8px 16px 8px 8px;
+    border: 2px solid var(--ink);
     border-radius: 0;
-    background: var(--ink);
-    color: #F6F1E6;
+    background: linear-gradient(180deg, #B03A2B 0%, var(--seal-strong) 58%, #8B231B 100%);
+    color: #FFF6E9;
     font-family: "Song Myung", serif;
-    font-size: 15px;
-    letter-spacing: 0.02em;
+    font-size: 15.5px;
+    letter-spacing: 0.01em;
     cursor: pointer;
-    box-shadow: 0 8px 22px rgba(28, 25, 23, 0.30), inset 0 -3px 0 var(--seal);
+    box-shadow: 0 10px 26px rgba(126, 31, 26, 0.42), 0 3px 0 rgba(28, 25, 23, 0.22), inset 0 0 0 1px rgba(255, 243, 224, 0.38);
+    animation: fab-pulse 3.6s ease-in-out infinite;
     transition: opacity 0.2s ease;
+  }
+  @keyframes fab-pulse {
+    0%, 100% { box-shadow: 0 10px 26px rgba(126, 31, 26, 0.42), 0 3px 0 rgba(28, 25, 23, 0.22), inset 0 0 0 1px rgba(255, 243, 224, 0.38); }
+    50% { box-shadow: 0 12px 30px rgba(126, 31, 26, 0.58), 0 0 0 6px rgba(166, 52, 40, 0.15), 0 3px 0 rgba(28, 25, 23, 0.22), inset 0 0 0 1.5px rgba(255, 243, 224, 0.65); }
   }
   .fab-ask:active { transform: translateY(1px); }
   @media (max-width: 700px) { .fab-ask.fab-hide { opacity: 0; pointer-events: none; } }
   .fab-mark {
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
-    background: var(--seal);
-    color: #F8F2E7;
+    width: 34px;
+    height: 34px;
+    background: #FFF6E9;
+    color: var(--seal-deep);
     font-family: "Hahmlet", serif;
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1;
     transform: rotate(-3deg);
+    box-shadow: inset 0 0 0 1.5px rgba(126, 31, 26, 0.38);
   }
-  .fab-label { white-space: nowrap; }
+  .fab-label { white-space: nowrap; text-shadow: 0 1px 0 rgba(80, 12, 10, 0.35); }
 
   .cw-toast {
     position: fixed;
@@ -1045,7 +1068,7 @@
   .cw-toast.show { opacity: 1; transform: translateY(0); }
 
   @media (max-width: 380px) {
-    .fab-ask { right: 12px; bottom: 16px; padding-right: 12px; font-size: 13px; }
+    .fab-ask { right: 12px; bottom: 16px; padding-right: 12px; font-size: 13.5px; }
   }
 
   .hidden { display: none; }
@@ -1290,21 +1313,23 @@
           <div class="chat-sub"><span id="chat-tier-label">간략풀이 (500원)</span><span id="chat-remain" class="hidden"> · 남은 문답 <strong id="chat-left">0</strong>/<span id="chat-total">0</span>회</span><span id="chat-nocount"> · 추가 문답 없음</span></div>
         </div>
       </div>
-      <div class="chat-shop">
-        <span class="chat-shop-label">다른 복채로 바꾸기</span>
-        <button type="button" class="shop-pill" data-pack="5">문답 5회 · 1,500원</button>
-        <button type="button" class="shop-pill hot" data-pack="10">문답 10회 · 2,500원</button>
-      </div>
-      <div class="chat-log" id="chat-log" aria-live="polite"></div>
-      <div class="chat-chips" id="chat-chips"></div>
-      <div class="chat-input-row">
-        <input id="chat-input" type="text" maxlength="300" placeholder="도사에게 물어보게" autocomplete="off">
-        <button type="button" id="chat-send">보내기</button>
-      </div>
-      <div class="chat-limit hidden" id="chat-limit">
-        <strong>아직 풀리지 않은 궁금함이 있는가?</strong>
-        <span class="limit-sub">더 묻고 싶은 게 남았다면 여기서 필요한 만큼만 더 열어가게. 두 회에 200원씩, 열 회까지 열어 줄 수 있네.</span>
-        <div class="even-packs" id="even-packs"></div>
+      <div class="chat-body">
+        <div class="chat-shop">
+          <span class="chat-shop-label">다른 복채로 바꾸기</span>
+          <button type="button" class="shop-pill" data-pack="5">문답 5회 · 1,500원</button>
+          <button type="button" class="shop-pill hot" data-pack="10">문답 10회 · 2,500원</button>
+        </div>
+        <div class="chat-log" id="chat-log" aria-live="polite"></div>
+        <div class="chat-chips" id="chat-chips"></div>
+        <div class="chat-input-row">
+          <input id="chat-input" type="text" maxlength="300" placeholder="도사에게 물어보게" autocomplete="off">
+          <button type="button" id="chat-send">보내기</button>
+        </div>
+        <div class="chat-limit hidden" id="chat-limit">
+          <strong>아직 풀리지 않은 궁금함이 있는가?</strong>
+          <span class="limit-sub">더 묻고 싶은 게 남았다면 여기서 필요한 만큼만 더 열어가게. 두 회에 200원씩, 열 회까지 열어 줄 수 있네.</span>
+          <div class="even-packs" id="even-packs"></div>
+        </div>
       </div>
     </div>
 
