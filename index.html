@@ -889,6 +889,75 @@
   .pack-mini button.hot { border-color: var(--seal); color: var(--seal); }
   .pack-mini button.hot span { color: var(--seal); }
 
+  /* ── 추가 충전(2·4·6·8·10회) · 기본 결제 유도 ── */
+  .even-packs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
+  .even-pack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 9px 1px 8px;
+    border: 1px solid var(--line-2);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .even-pack b { font-family: "Hahmlet", serif; font-weight: 400; font-size: 13px; letter-spacing: 0.02em; }
+  .even-pack span { font-size: 10.5px; color: var(--ink-3); white-space: nowrap; }
+  .even-pack.hot { border-color: var(--seal); color: var(--seal); }
+  .even-pack.hot span { color: var(--seal); }
+  .even-pack:active { background: rgba(185, 28, 28, 0.06); }
+  .chat-limit .limit-sub { display: block; margin-top: 5px; font-size: 12.5px; line-height: 1.75; color: var(--ink-3); }
+
+  .upsell-basic {
+    margin-top: 22px;
+    padding: 18px 16px 16px;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: #FAF7F0;
+    box-shadow: 4px 4px 0 rgba(28, 25, 23, 0.08);
+  }
+  .ub-head { display: flex; align-items: center; gap: 8px; }
+  .ub-seal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    background: var(--seal);
+    color: #F6F1E6;
+    font-family: "Hahmlet", serif;
+    font-size: 12px;
+    line-height: 1;
+  }
+  .ub-head strong { font-family: "Song Myung", serif; font-weight: 400; font-size: 15px; color: var(--ink); }
+  .ub-copy { margin: 12px 0 0; font-size: 14px; line-height: 1.9; color: var(--ink-2); word-break: keep-all; }
+  .ub-copy.sm { margin-top: 8px; font-size: 12.5px; line-height: 1.8; color: var(--ink-3); }
+  .ub-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .ub-btns button {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 11px 12px;
+    border: 1px solid var(--line-2);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .ub-btns button span { font-size: 11px; color: var(--ink-3); }
+  .ub-btns button.hot { border-color: var(--seal); color: var(--seal); }
+  .ub-btns button.hot span { color: var(--seal); }
+  .ub-btns button:active { background: rgba(185, 28, 28, 0.06); }
+  .ub-divider { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 11.5px; color: var(--ink-3); }
+  .ub-divider::before, .ub-divider::after { content: ""; flex: 1; height: 1px; background: var(--line-2); }
+
   .btn-ghost {
     display: block;
     width: 100%;
@@ -1233,12 +1302,22 @@
         <button type="button" id="chat-send">보내기</button>
       </div>
       <div class="chat-limit hidden" id="chat-limit">
-        <strong>남은 문답이 없네.</strong> 문답 패키지로 바꾸면 이야기를 이어갈 수 있네.
-        <div class="pack-mini">
-          <button type="button" data-pack="5">문답 5회 · 1,500원<span>회당 300원</span></button>
-          <button type="button" class="hot" data-pack="10">문답 10회 · 2,500원<span>회당 250원</span></button>
-        </div>
+        <strong>아직 풀리지 않은 궁금함이 있는가?</strong>
+        <span class="limit-sub">더 묻고 싶은 게 남았다면 여기서 필요한 만큼만 더 열어가게. 두 회에 200원씩, 열 회까지 열어 줄 수 있네.</span>
+        <div class="even-packs" id="even-packs"></div>
       </div>
+    </div>
+
+    <div class="upsell-basic hidden" id="upsell-basic">
+      <div class="ub-head"><span class="ub-seal" aria-hidden="true">問</span><strong>원국 한 장으로 끝내기엔 아쉽지 않은가</strong></div>
+      <p class="ub-copy">미래의 배우자가 궁금하지 않은가? 아니면 다가오는 1월에 무슨 일이 일어날지, 네 기운이 어디로 흐를지 궁금하지 않은가?</p>
+      <p class="ub-copy sm">재물이 들어오는 달, 몸을 조심해야 할 때, 마음에 걸리는 그 사람과의 일까지 — 원국 한 장에 다 적어 두고도 손주가 묻지 않으면 꺼내 주지 못하는 법일세.</p>
+      <div class="ub-btns">
+        <button type="button" data-pack="5">문답 5회 · 1,500원<span>회당 300원</span></button>
+        <button type="button" class="hot" data-pack="10">문답 10회 · 2,500원<span>회당 250원</span></button>
+      </div>
+      <div class="ub-divider">아니면 필요한 만큼만</div>
+      <div class="even-packs" id="even-packs-basic"></div>
     </div>
 
     <button type="button" class="btn-ghost" id="btn-again">사주 고쳐서 다시 보기</button>
@@ -1711,6 +1790,11 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     "제 사주에서 돈이 새는 구멍과 재물운 높이는 법은?"
   ];
   let chatCtx = null, chatLeft = 0, chatTotal = 0, chatBusy = false, chatHistory = [];
+  let chatExtra = 0, chatLimitAnnounced = false;
+
+  // 추가 충전: 2회 200원 단위로 짝수, 최대 10회까지(200~1,000원)
+  const EXTRA_PACKS = [2, 4, 6, 8, 10];
+  const extraPrice = n => n * 100;
 
   function escapeHtml(str) {
     return String(str == null ? "" : str)
@@ -1776,16 +1860,56 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     return row;
   }
 
+  function renderEvenPacks(box) {
+    if (!box || box.childElementCount) return;
+    EXTRA_PACKS.forEach(n => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "even-pack" + (n === EXTRA_PACKS[EXTRA_PACKS.length - 1] ? " hot" : "");
+      b.dataset.extra = String(n);
+      const num = document.createElement("b");
+      num.textContent = "+" + n + "회";
+      const pr = document.createElement("span");
+      pr.textContent = money(extraPrice(n));
+      b.appendChild(num);
+      b.appendChild(pr);
+      b.onclick = () => buyExtra(n);
+      box.appendChild(b);
+    });
+  }
+
+  function announceChatLimit() {
+    if (chatLimitAnnounced) return;
+    chatLimitAnnounced = true;
+    addMsg("assistant", replyToHtml("아직 풀리지 않은 궁금함이 있는가? 더 묻고 싶은 게 남았다면 여기서 필요한 만큼만 더 열어가게."));
+    renderEvenPacks($("even-packs"));
+  }
+
+  function buyExtra(n) {
+    if (!(n > 0)) return;
+    chatExtra += n;
+    chatLeft += n;
+    chatTotal += n;
+    chatLimitAnnounced = false;
+    addSystem("추가 문답 " + n + "회 · " + money(extraPrice(n)) + " 충전했네" + (DEBUG ? " (테스트 환경 즉시 충전)" : ""));
+    addMsg("assistant", replyToHtml(n + "회 문답을 더 열었네. 못다 한 이야기를 마저 물어보게."));
+    updateChatMeta();
+    scrollChat();
+  }
+
   function updateChatMeta() {
     const spent = chatLeft <= 0;
+    const hasChat = chatTotal > 0;
     $("chat-left").textContent = String(Math.max(chatLeft, 0));
     $("chat-total").textContent = String(chatTotal);
-    $("chat-tier-label").textContent = packLabel();
-    $("chat-remain").classList.toggle("hidden", pack === 0);
-    $("chat-nocount").classList.toggle("hidden", pack !== 0);
+    $("chat-tier-label").textContent = packLabel() + (chatExtra > 0 ? " + 추가 " + chatExtra + "회" : "");
+    $("chat-remain").classList.toggle("hidden", !hasChat);
+    $("chat-nocount").classList.toggle("hidden", hasChat);
     $("chat-input").disabled = spent;
     $("chat-send").disabled = spent || chatBusy;
-    $("chat-limit").classList.toggle("hidden", !spent);
+    $("chat-limit").classList.toggle("hidden", !(spent && hasChat));
+    $("upsell-basic").classList.toggle("hidden", hasChat);
+    if (spent && hasChat) announceChatLimit();
   }
 
   function updateReportMeta() {
@@ -1810,6 +1934,8 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     chatCtx = payload;
     chatLeft = packInfo().questions;
     chatTotal = chatLeft;
+    chatExtra = 0;
+    chatLimitAnnounced = false;
     chatBusy = false;
     chatHistory = [];
     $("chat-log").innerHTML = "";
@@ -1830,6 +1956,8 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
     pack = n;
     chatLeft = info.questions;
     chatTotal = info.questions;
+    chatExtra = 0;
+    chatLimitAnnounced = false;
     renderPackState();
     updateReportMeta();
     $("card-inline").classList.toggle("hidden", pack !== 10);
@@ -1947,6 +2075,8 @@ const DEBUG = new URLSearchParams(location.search).has("debug");
   document.querySelectorAll("[data-pack]").forEach(btn => {
     btn.onclick = () => applyPack(Number(btn.dataset.pack));
   });
+  renderEvenPacks($("even-packs"));
+  renderEvenPacks($("even-packs-basic"));
 })();
 </script>
 </body>
